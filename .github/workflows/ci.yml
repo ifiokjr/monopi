@@ -66,10 +66,92 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: 📝 check for changeset
+        id: changeset-check
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           CHANGESETS=$(find .changeset -name '*.md' ! -name 'README.md' 2>/dev/null | wc -l | tr -d ' ')
           if [ "$CHANGESETS" -eq 0 ]; then
+            if [ "$EVENT_NAME" = "pull_request" ] && [ -n "$PR_BASE_SHA" ] && [ -n "$PR_HEAD_SHA" ]; then
+              python3 - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+
+          base_sha = os.environ["PR_BASE_SHA"]
+          head_sha = os.environ["PR_HEAD_SHA"]
+
+          def git(*args: str) -> str:
+              return subprocess.check_output(["git", *args], text=True)
+
+          if subprocess.run(["git", "merge-base", "--is-ancestor", base_sha, head_sha]).returncode != 0:
+              print("::error::No changeset found, and PR branch is not up to date with base commit.")
+              sys.exit(1)
+
+          base_changesets = sorted(
+              path
+              for path in git("ls-tree", "-r", "--name-only", base_sha, "--", ".changeset").splitlines()
+              if path.endswith(".md") and path != ".changeset/README.md"
+          )
+          if not base_changesets:
+              print("::error::No changeset found. Every change must include a changeset.")
+              sys.exit(1)
+
+          diff_lines = git("diff", "--name-status", "--no-renames", f"{base_sha}..{head_sha}").splitlines()
+          if not diff_lines:
+              print("::error::No changeset found and PR diff is empty.")
+              sys.exit(1)
+
+          pkg_re = re.compile(r"^packages/[^/]+/package\.json$")
+          record_re = re.compile(r"^\.monochange/releases/[0-9a-f]+/release\.json$")
+          deleted_changesets: list[str] = []
+          added_records: list[str] = []
+          unexpected: list[str] = []
+
+          for line in diff_lines:
+              status, path = line.split("\t", 1)
+              if status == "D" and path.startswith(".changeset/") and path.endswith(".md") and path != ".changeset/README.md":
+                  deleted_changesets.append(path)
+              elif status == "A" and record_re.match(path):
+                  added_records.append(path)
+              elif status == "M" and (pkg_re.match(path) or path == "pnpm-lock.yaml"):
+                  continue
+              else:
+                  unexpected.append(f"{status} {path}")
+
+          if unexpected:
+              print(
+                  "::error::No changeset found. Pull requests without changesets may only contain generated "
+                  f"release-preparation files; unexpected diff entries: {', '.join(unexpected[:10])}"
+              )
+              sys.exit(1)
+
+          if sorted(deleted_changesets) != base_changesets:
+              print("::error::Release-preparation PR must consume every pending changeset from base.")
+              sys.exit(1)
+
+          if len(added_records) != 1:
+              print(f"::error::Release-preparation PR must add exactly one release record; found {len(added_records)}.")
+              sys.exit(1)
+
+          record_text = git("show", f"{head_sha}:{added_records[0]}")
+          record = json.loads(record_text)
+          if record.get("kind") != "monochange.releaseRecord" or record.get("command") != "release":
+              print("::error::Release record must have kind 'monochange.releaseRecord' and command 'release'.")
+              sys.exit(1)
+
+          print(f"🔎 Release-preparation candidate detected ({added_records[0]}); verifying against base...")
+          PY
+              echo "verify_release_pr=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+
             echo "::error::No changeset found. Every change must include a changeset."
             echo ""
             echo "Run 'mc change' locally to create one, then commit the file."
@@ -80,6 +162,7 @@ jobs:
             echo "  patch — Bug fixes, docs, refactors"
             exit 1
           fi
+          echo "verify_release_pr=false" >> "$GITHUB_OUTPUT"
           echo "✅ Found $CHANGESETS changeset(s)"
 
           python3 - <<'PY'
@@ -146,6 +229,123 @@ jobs:
               sys.exit(1)
 
           print("✅ All changesets use lockstep monopi-group frontmatter")
+          PY
+      - name: 📦 setup pnpm (release PR verification)
+        if: steps.changeset-check.outputs.verify_release_pr == 'true'
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - name: 🟢 setup node (release PR verification)
+        if: steps.changeset-check.outputs.verify_release_pr == 'true'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: 🔐 verify deterministic release preparation from base
+        if: steps.changeset-check.outputs.verify_release_pr == 'true'
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          TMP_BASE="$(mktemp -d)"
+          cleanup() {
+            git worktree remove --force "$TMP_BASE" >/dev/null 2>&1 || rm -rf "$TMP_BASE"
+          }
+          trap cleanup EXIT
+
+          git branch -f main "$PR_BASE_SHA"
+          git worktree add --detach "$TMP_BASE" "$PR_BASE_SHA"
+          (
+            cd "$TMP_BASE"
+            pnpm install --frozen-lockfile
+            pnpm release
+          )
+
+          TMP_BASE="$TMP_BASE" python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+
+          base_sha = os.environ["PR_BASE_SHA"]
+          head_sha = os.environ["PR_HEAD_SHA"]
+          tmp_base = Path(os.environ["TMP_BASE"])
+
+          def git(*args: str, cwd: Path | None = None) -> str:
+              return subprocess.check_output(["git", *args], cwd=cwd, text=True)
+
+          def git_bytes(*args: str) -> bytes:
+              return subprocess.check_output(["git", *args])
+
+          pr_entries = {}
+          for line in git("diff", "--name-status", "--no-renames", f"{base_sha}..{head_sha}").splitlines():
+              status, path = line.split("\t", 1)
+              pr_entries[path] = status
+
+          gen_entries = {}
+          for line in git("status", "--porcelain=v1", "-uall", cwd=tmp_base).splitlines():
+              code = line[:2]
+              path = line[3:]
+              if code == " D":
+                  gen_entries[path] = "D"
+              elif code == "??":
+                  gen_entries[path] = "A"
+              elif code == " M":
+                  gen_entries[path] = "M"
+              else:
+                  print(f"::error::Unexpected generated git status '{code}' for {path}")
+                  sys.exit(1)
+
+          pr_records = [p for p, s in pr_entries.items() if s == "A" and p.startswith(".monochange/releases/")]
+          gen_records = [p for p, s in gen_entries.items() if s == "A" and p.startswith(".monochange/releases/")]
+          if len(pr_records) != 1 or len(gen_records) != 1:
+              print(f"::error::Expected 1 release record in PR ({len(pr_records)}) and base generation ({len(gen_records)}).")
+              sys.exit(1)
+
+          pr_non_record = {p: s for p, s in pr_entries.items() if p != pr_records[0]}
+          gen_non_record = {p: s for p, s in gen_entries.items() if p != gen_records[0]}
+          if pr_non_record != gen_non_record:
+              pr_only = sorted(set(pr_non_record) - set(gen_non_record))
+              gen_only = sorted(set(gen_non_record) - set(pr_non_record))
+              print(f"::error::PR changed file set does not match base release preparation. pr_only={pr_only}, expected_only={gen_only}")
+              sys.exit(1)
+
+          mismatches = []
+          for path, status in sorted(gen_non_record.items()):
+              if status != "M":
+                  continue
+              expected_bytes = (tmp_base / path).read_bytes()
+              actual_bytes = git_bytes("show", f"{head_sha}:{path}")
+              if actual_bytes != expected_bytes:
+                  mismatches.append(path)
+
+          if mismatches:
+              print(f"::error::PR release files differ from deterministic base release preparation: {', '.join(mismatches[:10])}")
+              sys.exit(1)
+
+          expected_record = json.loads((tmp_base / gen_records[0]).read_text(encoding="utf-8"))
+          actual_record = json.loads(git("show", f"{head_sha}:{pr_records[0]}"))
+          checked_fields = (
+              "schema_version",
+              "kind",
+              "command",
+              "version",
+              "versions",
+              "release_targets",
+              "released_packages",
+              "changed_files",
+              "package_publications",
+              "updated_changelogs",
+              "deleted_changesets",
+              "provider",
+          )
+          record_mismatches = [
+              field for field in checked_fields if actual_record.get(field) != expected_record.get(field)
+          ]
+          if record_mismatches:
+              print(f"::error::Release record mismatch on fields: {', '.join(record_mismatches)}")
+              sys.exit(1)
+
+          print(f"✅ Verified deterministic release preparation for {actual_record['version']} ({len(gen_non_record)} files + release record)")
           PY
   dependency-review:
     name: 🔍 dependency review
