@@ -1,0 +1,2170 @@
+{
+  "schema_version": "0.10",
+  "kind": "monochange.releaseRecord",
+  "created_at": "2026-11-29T20:48:25Z",
+  "command": "release",
+  "version": "0.6.2",
+  "versions": {
+    "monopi-group": "0.6.2"
+  },
+  "release_targets": [
+    {
+      "id": "monopi-group",
+      "kind": "group",
+      "version": "0.6.2",
+      "version_format": "primary",
+      "tag": true,
+      "release": true,
+      "tag_name": "v0.6.2",
+      "rendered_title": "v0.6.2 (2026-11-29)",
+      "rendered_changelog_title": "[0.6.2](https://github.com/ifiokjr/monopi/releases/tag/v0.6.2) (2026-11-29)",
+      "members": [
+        "@monopi/adaptive-routing",
+        "@monopi/agents",
+        "@monopi/analytics-dashboard",
+        "@monopi/analytics-db",
+        "@monopi/analytics-extension",
+        "@monopi/background-tasks",
+        "@monopi/cli",
+        "@monopi/core",
+        "@monopi/provider-cursor",
+        "@monopi/diagnostics",
+        "@monopi/docs",
+        "@monopi/extension-answer",
+        "@monopi/extension-prompt-modes",
+        "@monopi/extension-files",
+        "@monopi/extension-goal",
+        "@monopi/extension-review",
+        "@monopi/extension-todos",
+        "@monopi/extension-watchdog",
+        "@monopi/extension-btw",
+        "@monopi/extension-compact-header",
+        "@monopi/extension-custom-footer",
+        "@monopi/extension-external-editor",
+        "@monopi/extension-git-guard",
+        "@monopi/extension-scheduler",
+        "@monopi/extension-shell-format",
+        "@monopi/extension-tool-metadata",
+        "@monopi/extension-usage-tracker",
+        "@monopi/extension-worktree",
+        "@monopi/extension-shared",
+        "@monopi/context",
+        "@monopi/monopi",
+        "monopi",
+        "@monopi/provider-ollama",
+        "@monopi/bash-live-view",
+        "@monopi/pretty",
+        "@monopi/remote-tailscale",
+        "@monopi/provider-catalog",
+        "@monopi/shared-qna",
+        "@monopi/skills",
+        "@monopi/subagents",
+        "@monopi/web-client",
+        "@monopi/web-remote",
+        "@monopi/web-server",
+        "@monopi/db"
+      ]
+    }
+  ],
+  "released_packages": [
+    "@monopi/adaptive-routing",
+    "@monopi/agents",
+    "@monopi/analytics-dashboard",
+    "@monopi/analytics-db",
+    "@monopi/analytics-extension",
+    "@monopi/background-tasks",
+    "@monopi/bash-live-view",
+    "@monopi/cli",
+    "@monopi/context",
+    "@monopi/core",
+    "@monopi/db",
+    "@monopi/diagnostics",
+    "@monopi/docs",
+    "@monopi/extension-answer",
+    "@monopi/extension-btw",
+    "@monopi/extension-compact-header",
+    "@monopi/extension-custom-footer",
+    "@monopi/extension-external-editor",
+    "@monopi/extension-files",
+    "@monopi/extension-git-guard",
+    "@monopi/extension-goal",
+    "@monopi/extension-prompt-modes",
+    "@monopi/extension-review",
+    "@monopi/extension-scheduler",
+    "@monopi/extension-shared",
+    "@monopi/extension-shell-format",
+    "@monopi/extension-todos",
+    "@monopi/extension-tool-metadata",
+    "@monopi/extension-usage-tracker",
+    "@monopi/extension-watchdog",
+    "@monopi/extension-worktree",
+    "@monopi/monopi",
+    "@monopi/pretty",
+    "@monopi/provider-catalog",
+    "@monopi/provider-cursor",
+    "@monopi/provider-ollama",
+    "@monopi/remote-tailscale",
+    "@monopi/shared-qna",
+    "@monopi/skills",
+    "@monopi/subagents",
+    "@monopi/web-client",
+    "@monopi/web-remote",
+    "@monopi/web-server",
+    "monopi"
+  ],
+  "changed_files": [
+    "packages/monopi/package.json",
+    "packages/monopi__adaptive-routing/package.json",
+    "packages/monopi__agents/package.json",
+    "packages/monopi__analytics-dashboard/package.json",
+    "packages/monopi__analytics-db/package.json",
+    "packages/monopi__analytics-extension/package.json",
+    "packages/monopi__background-tasks/package.json",
+    "packages/monopi__bash-live-view/package.json",
+    "packages/monopi__cli/package.json",
+    "packages/monopi__context/package.json",
+    "packages/monopi__core/package.json",
+    "packages/monopi__db/package.json",
+    "packages/monopi__diagnostics/package.json",
+    "packages/monopi__docs/package.json",
+    "packages/monopi__extension-answer/package.json",
+    "packages/monopi__extension-btw/package.json",
+    "packages/monopi__extension-compact-header/package.json",
+    "packages/monopi__extension-custom-footer/package.json",
+    "packages/monopi__extension-external-editor/package.json",
+    "packages/monopi__extension-files/package.json",
+    "packages/monopi__extension-git-guard/package.json",
+    "packages/monopi__extension-goal/package.json",
+    "packages/monopi__extension-prompt-modes/package.json",
+    "packages/monopi__extension-review/package.json",
+    "packages/monopi__extension-scheduler/package.json",
+    "packages/monopi__extension-shared/package.json",
+    "packages/monopi__extension-shell-format/package.json",
+    "packages/monopi__extension-todos/package.json",
+    "packages/monopi__extension-tool-metadata/package.json",
+    "packages/monopi__extension-usage-tracker/package.json",
+    "packages/monopi__extension-watchdog/package.json",
+    "packages/monopi__extension-worktree/package.json",
+    "packages/monopi__monopi/package.json",
+    "packages/monopi__pretty/package.json",
+    "packages/monopi__provider-catalog/package.json",
+    "packages/monopi__provider-cursor/package.json",
+    "packages/monopi__provider-ollama/package.json",
+    "packages/monopi__remote-tailscale/package.json",
+    "packages/monopi__shared-qna/package.json",
+    "packages/monopi__skills/package.json",
+    "packages/monopi__subagents/package.json",
+    "packages/monopi__web-client/package.json",
+    "packages/monopi__web-remote/package.json",
+    "packages/monopi__web-server/package.json",
+    "pnpm-lock.yaml"
+  ],
+  "package_publications": [
+    {
+      "package": "@monopi/adaptive-routing",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/agents",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/analytics-db",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/analytics-extension",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/background-tasks",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/bash-live-view",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/cli",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/context",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/core",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/db",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/diagnostics",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-answer",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-btw",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-compact-header",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-custom-footer",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-external-editor",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-files",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-git-guard",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-goal",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-prompt-modes",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-review",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-scheduler",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-shared",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-shell-format",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-todos",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-tool-metadata",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-usage-tracker",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-watchdog",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-worktree",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/monopi",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/pretty",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/provider-catalog",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/provider-cursor",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/provider-ollama",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/remote-tailscale",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/shared-qna",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/skills",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/subagents",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/web-client",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/web-remote",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/web-server",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "monopi",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    }
+  ],
+  "updated_changelogs": [],
+  "deleted_changesets": [
+    ".changeset/1788686229-monopi-provider-ollama.md",
+    ".changeset/1788699120-monopi-extension-usage-tracker.md",
+    ".changeset/1788729368-monopi-group.md",
+    ".changeset/1788729823-monopi-group.md",
+    ".changeset/1788766292-monopi-group.md",
+    ".changeset/1788768197-monopi-group.md",
+    ".changeset/1788768467-monopi-group.md",
+    ".changeset/1790061543-monopi-group.md",
+    ".changeset/1790163031-monopi-group.md",
+    ".changeset/cursor-cloud-agent-environment.md",
+    ".changeset/feat-adaptive-routing-quota-failover.md",
+    ".changeset/feat-opencode-go-usage-and-pricing.md",
+    ".changeset/feat-usage-tracker-zai-quota.md",
+    ".changeset/fix-external-agent-cache-timestamp.md",
+    ".changeset/fix-publish-flag-wiring.md",
+    ".changeset/monochange-021-tooling.md",
+    ".changeset/publish-interactive-mode.md",
+    ".changeset/release-tooling-followups.md",
+    ".changeset/remove-ant-references.md"
+  ],
+  "changesets": [
+    {
+      "path": ".changeset/1788686229-monopi-provider-ollama.md",
+      "summary": "Add Ollama Cloud per-token pricing and live usage tracking",
+      "details": "Wires Ollama Cloud's published per-token pricing (ollama.com/pricing) into provider-ollama as model cost metadata, so the usage tracker shows the API-equivalent cost of every cloud request, including cached-input rates and tagged model variants (e.g. gpt-oss:20b vs gpt-oss:120b, deepseek-v4-flash:0731 inheriting base rates). Upgrades the usage tracker's Ollama probe to query ollama.com /api/usage, surfacing real session (5h) and weekly (7d) quota usage percentages plus Ollama's own 4-week API-equivalent billing total.",
+      "targets": [
+        {
+          "id": "monopi-group",
+          "kind": "group",
+          "bump": "minor",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "minor"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "d5d8ceee8d06acc5dd71a57a56e09afb49ed8fa2",
+            "short_sha": "d5d8cee",
+            "url": "https://github.com/ifiokjr/monopi/commit/d5d8ceee8d06acc5dd71a57a56e09afb49ed8fa2",
+            "authored_at": "2026-09-06T10:52:45+01:00",
+            "committed_at": "2026-09-06T10:52:45+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "d5d8ceee8d06acc5dd71a57a56e09afb49ed8fa2",
+            "short_sha": "d5d8cee",
+            "url": "https://github.com/ifiokjr/monopi/commit/d5d8ceee8d06acc5dd71a57a56e09afb49ed8fa2",
+            "authored_at": "2026-09-06T10:52:45+01:00",
+            "committed_at": "2026-09-06T10:52:45+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/1788699120-monopi-extension-usage-tracker.md",
+      "summary": "Show consumed quota percentage in the usage tracker widget",
+      "details": "The widget displayed the remaining budget (e.g. 16.3%) where provider dashboards display the consumed amount (e.g. 83.8% used), so Ollama Cloud (and every other provider's) quota state read inverted versus the web UI. The widget now renders percent used with the progress bar filling as the quota is consumed; the detailed report keeps showing both left and used.",
+      "targets": [
+        {
+          "id": "monopi-group",
+          "kind": "group",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "0e759828ad11183aff9f3a4140f2eaced1cf094f",
+            "short_sha": "0e75982",
+            "url": "https://github.com/ifiokjr/monopi/commit/0e759828ad11183aff9f3a4140f2eaced1cf094f",
+            "authored_at": "2026-09-06T14:00:43+01:00",
+            "committed_at": "2026-09-06T14:00:43+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "0e759828ad11183aff9f3a4140f2eaced1cf094f",
+            "short_sha": "0e75982",
+            "url": "https://github.com/ifiokjr/monopi/commit/0e759828ad11183aff9f3a4140f2eaced1cf094f",
+            "authored_at": "2026-09-06T14:00:43+01:00",
+            "committed_at": "2026-09-06T14:00:43+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/1788729368-monopi-group.md",
+      "summary": "Refresh project documentation",
+      "details": "- Remove the last ant-colony reference from the changelog (nest lock recovery entry).\n- Restore the missing subagents heading in the feature catalog and drop stale plan-mode and `/spec` sections that no longer exist in the codebase.\n- Update the split-extension inventory, built-in subagent templates, AGENTS.md template count, CLI presets, Node.js/pnpm baselines, and MonoChange command references in README and guide pages.\n- Link the agent-workflow guides from the docs index and fix subagent examples to use current built-in agents.",
+      "targets": [
+        {
+          "id": "monopi-group",
+          "kind": "group",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "cd51b02225a6247a3ddfa47171c3c16b32a8e299",
+            "short_sha": "cd51b02",
+            "url": "https://github.com/ifiokjr/monopi/commit/cd51b02225a6247a3ddfa47171c3c16b32a8e299",
+            "authored_at": "2026-09-06T22:21:43+01:00",
+            "committed_at": "2026-09-06T22:21:43+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "cd51b02225a6247a3ddfa47171c3c16b32a8e299",
+            "short_sha": "cd51b02",
+            "url": "https://github.com/ifiokjr/monopi/commit/cd51b02225a6247a3ddfa47171c3c16b32a8e299",
+            "authored_at": "2026-09-06T22:21:43+01:00",
+            "committed_at": "2026-09-06T22:21:43+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/1788729823-monopi-group.md",
+      "summary": "Remove ant-colony references from docs and designs",
+      "details": "Clean the remaining ant-colony terminology out of the repository: rewrite historical changelog entries so they describe the shipped monopi packages (dropping colony/nest/pheromone wording and the removed ant-colony package sections), and drop the unused `h1 .ant` style rule and \"ant-free directions\" phrasing from the logo exploration pages.",
+      "targets": [
+        {
+          "id": "monopi-group",
+          "kind": "group",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "313da220165d4f31b0a7ef1ef6700703f1eabad5",
+            "short_sha": "313da22",
+            "url": "https://github.com/ifiokjr/monopi/commit/313da220165d4f31b0a7ef1ef6700703f1eabad5",
+            "authored_at": "2026-09-06T22:26:41+01:00",
+            "committed_at": "2026-09-06T22:26:41+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "9c360bae1baa164fe21f5b0168c66565abcf6e27",
+            "short_sha": "9c360ba",
+            "url": "https://github.com/ifiokjr/monopi/commit/9c360bae1baa164fe21f5b0168c66565abcf6e27",
+            "authored_at": "2026-10-23T11:07:46+01:00",
+            "committed_at": "2026-10-23T11:07:46+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/1788766292-monopi-group.md",
+      "summary": "Cap usage percentage precision to one decimal",
+      "details": "The usage-tracker widget interpolated the consumed quota percentage into the status line as a raw float, so provider values like `33.32999999999999% used` could render with a dozen decimal places. Percentages in the widget line and the `/usage` dashboard rate-limit rows now display with at most one decimal place (`33.3% used`, `67% left`), matching the precision providers actually report.",
+      "targets": [
+        {
+          "id": "monopi-group",
+          "kind": "group",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "ba666949cd6517463ad991dd6451b22840ffe68b",
+            "short_sha": "ba66694",
+            "url": "https://github.com/ifiokjr/monopi/commit/ba666949cd6517463ad991dd6451b22840ffe68b",
+            "authored_at": "2026-09-07T08:34:26+01:00",
+            "committed_at": "2026-09-07T08:34:26+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "ba666949cd6517463ad991dd6451b22840ffe68b",
+            "short_sha": "ba66694",
+            "url": "https://github.com/ifiokjr/monopi/commit/ba666949cd6517463ad991dd6451b22840ffe68b",
+            "authored_at": "2026-09-07T08:34:26+01:00",
+            "committed_at": "2026-09-07T08:34:26+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/1788768197-monopi-group.md",
+      "summary": "Render usage percentages with two fixed decimal places",
+      "details": "Follow-up to the percentage precision fix: usage-tracker percentages now always render with exactly two decimal places (`50.00% used`, `75.00% left`) instead of the variable one-decimal formatting, so the number of decimals is fixed and float noise can never leak through.",
+      "targets": [
+        {
+          "id": "monopi-group",
+          "kind": "group",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "c5ea404362f7dbd3c8272deb50a33ddb48493ad9",
+            "short_sha": "c5ea404",
+            "url": "https://github.com/ifiokjr/monopi/commit/c5ea404362f7dbd3c8272deb50a33ddb48493ad9",
+            "authored_at": "2026-09-07T09:06:07+01:00",
+            "committed_at": "2026-09-07T09:06:07+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "c5ea404362f7dbd3c8272deb50a33ddb48493ad9",
+            "short_sha": "c5ea404",
+            "url": "https://github.com/ifiokjr/monopi/commit/c5ea404362f7dbd3c8272deb50a33ddb48493ad9",
+            "authored_at": "2026-09-07T09:06:07+01:00",
+            "committed_at": "2026-09-07T09:06:07+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/1788768467-monopi-group.md",
+      "summary": "Trim trailing zeros from usage percentages",
+      "details": "Follow-up to the percentage precision fixes: usage-tracker percentages render with **at most** two decimal places — values that need fewer are shown without padding (`50% used`, `16.7% left`, `33.33% used`). Trailing zeros are trimmed, so nothing is ever rendered beyond two decimals, and clean values stay clean.",
+      "targets": [
+        {
+          "id": "monopi-group",
+          "kind": "group",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "7ed1c265f8aa4fbe57941405acbd17105639ec56",
+            "short_sha": "7ed1c26",
+            "url": "https://github.com/ifiokjr/monopi/commit/7ed1c265f8aa4fbe57941405acbd17105639ec56",
+            "authored_at": "2026-09-07T09:10:42+01:00",
+            "committed_at": "2026-09-07T09:10:42+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "7ed1c265f8aa4fbe57941405acbd17105639ec56",
+            "short_sha": "7ed1c26",
+            "url": "https://github.com/ifiokjr/monopi/commit/7ed1c265f8aa4fbe57941405acbd17105639ec56",
+            "authored_at": "2026-09-07T09:10:42+01:00",
+            "committed_at": "2026-09-07T09:10:42+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/1790061543-monopi-group.md",
+      "summary": "Keep manually selected models during adaptive routing",
+      "details": "Adaptive routing re-routed at the start of every turn, so a model chosen from the model picker or by another extension was silently swapped on the next prompt. A selection made outside routing now pins the model for the session, shows a lock in the status line, and suspends quota failover until /route unlock.",
+      "targets": [
+        {
+          "id": "monopi-group",
+          "kind": "group",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "e740b3f67ff6db6e1e8fd3ce5ede912ea17e0bf8",
+            "short_sha": "e740b3f",
+            "url": "https://github.com/ifiokjr/monopi/commit/e740b3f67ff6db6e1e8fd3ce5ede912ea17e0bf8",
+            "authored_at": "2026-09-23T12:16:51+01:00",
+            "committed_at": "2026-09-23T12:16:51+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "9c360bae1baa164fe21f5b0168c66565abcf6e27",
+            "short_sha": "9c360ba",
+            "url": "https://github.com/ifiokjr/monopi/commit/9c360bae1baa164fe21f5b0168c66565abcf6e27",
+            "authored_at": "2026-10-23T11:07:46+01:00",
+            "committed_at": "2026-10-23T11:07:46+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/1790163031-monopi-group.md",
+      "summary": "Stop losing /route mode changes to the state debounce",
+      "details": "The state flush added for /route lock and unlock missed /route on, off and shadow, which write through the same debounced state persistence. Running /route off and sending a prompt within the debounce window still routed the turn, and the next debounced write then reverted the mode on disk, discarding the change permanently. flushAdaptiveRoutingState is now called from every user-initiated state change.",
+      "targets": [
+        {
+          "id": "monopi-group",
+          "kind": "group",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "da996cbe445151ac7fdaf88dd3bb4e9669093dd3",
+            "short_sha": "da996cb",
+            "url": "https://github.com/ifiokjr/monopi/commit/da996cbe445151ac7fdaf88dd3bb4e9669093dd3",
+            "authored_at": "2026-09-23T12:37:02+01:00",
+            "committed_at": "2026-09-23T12:37:02+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "da996cbe445151ac7fdaf88dd3bb4e9669093dd3",
+            "short_sha": "da996cb",
+            "url": "https://github.com/ifiokjr/monopi/commit/da996cbe445151ac7fdaf88dd3bb4e9669093dd3",
+            "authored_at": "2026-09-23T12:37:02+01:00",
+            "committed_at": "2026-09-23T12:37:02+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/cursor-cloud-agent-environment.md",
+      "summary": "Add a Cursor cloud agent install entrypoint",
+      "details": "Fresh cloud agents install the pnpm version pinned in package.json and the workspace dependencies from `.cursor/install.sh`. Native modules such as `better-sqlite3` and `node-pty` build with the compilers already present on the default Linux image.",
+      "targets": [
+        {
+          "id": "monopi-group",
+          "kind": "group",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "fb9249451c4ee5e6aafad40b78f0d208c4b32287",
+            "short_sha": "fb92494",
+            "url": "https://github.com/ifiokjr/monopi/commit/fb9249451c4ee5e6aafad40b78f0d208c4b32287",
+            "authored_at": "2026-11-18T09:40:26Z",
+            "committed_at": "2026-11-18T09:40:26Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "fb9249451c4ee5e6aafad40b78f0d208c4b32287",
+            "short_sha": "fb92494",
+            "url": "https://github.com/ifiokjr/monopi/commit/fb9249451c4ee5e6aafad40b78f0d208c4b32287",
+            "authored_at": "2026-11-18T09:40:26Z",
+            "committed_at": "2026-11-18T09:40:26Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/feat-adaptive-routing-quota-failover.md",
+      "summary": "Add quota failover for mirrored models to adaptive routing",
+      "details": "Adds a `quotaFailover` section to adaptive routing that switches to the *same* model on another provider when the active provider's quota runs out. Mirror sets (e.g. `ollama-cloud/glm-5.3-flash` ↔ `zai/glm-5.3-flash` ↔ `opencode-go/glm-5.3-flash`) are declared explicitly in config or auto-derived from identical model ids across providers, and the resolver picks the healthiest mirror once the active provider's most-constrained window (5h or weekly, from the usage tracker's broadcast) drops to `switchBelowPct`, returning home when it recovers. Switches apply at turn start in `auto` mode (notify-only in `shadow`), respect manual `/route lock`, and a new `/route failover` command shows each set's live quota and the current decision. Also fixes the `usage:limits` consumer to read `windows[].percentLeft` (with `probedAt` staleness), which previously left provider quota permanently \"unknown\" to the router.",
+      "targets": [
+        {
+          "id": "monopi-group",
+          "kind": "group",
+          "bump": "minor",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "minor"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "d3e3ef88abb37c4fadf1081208e636ba93fc70f2",
+            "short_sha": "d3e3ef8",
+            "url": "https://github.com/ifiokjr/monopi/commit/d3e3ef88abb37c4fadf1081208e636ba93fc70f2",
+            "authored_at": "2026-09-09T16:02:05+01:00",
+            "committed_at": "2026-09-09T16:02:05+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "d3e3ef88abb37c4fadf1081208e636ba93fc70f2",
+            "short_sha": "d3e3ef8",
+            "url": "https://github.com/ifiokjr/monopi/commit/d3e3ef88abb37c4fadf1081208e636ba93fc70f2",
+            "authored_at": "2026-09-09T16:02:05+01:00",
+            "committed_at": "2026-09-09T16:02:05+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/feat-opencode-go-usage-and-pricing.md",
+      "summary": "Add OpenCode Go quotas and accurate session pricing",
+      "details": "Adds an `opencode` provider probe to the usage tracker that queries the OpenCode Go usage endpoint (`GET https://opencode.ai/zen/go/v1/usage`) with the workspace API key, surfacing the subscription's rolling 5-hour, weekly (7d), and monthly (30d) quota windows as percentage-left bars with reset countdowns. Keys are read from pi's `opencode-go`/`opencode` auth entries or `OPENCODE_API_KEY`; a 403 (Zen-only workspace) is reported as \"Go subscription required\" instead of an auth failure, and `opencode-go/*` models now attribute quota usage to the OpenCode card in the widget, dashboard, and `usage_report` output. Persisted Z.AI windows also survive restarts now that the rate-limit cache validator accepts them.\n\nFixes provider-catalog per-token pricing so session costs are accurate: `models.dev` rates were passed through an integer-only helper, rounding sub-dollar prices (e.g. `$0.60` input, `$0.003` cache reads) to `$0` and whole-dollar rates down to integers. Costs now keep their fractional values, `models.dev` context tiers are mapped onto pi's request-wide pricing tiers, and persisted model catalogs are re-priced from the catalog whenever a refresh runs.",
+      "targets": [
+        {
+          "id": "monopi-group",
+          "kind": "group",
+          "bump": "minor",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "minor"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "b46ca60a79336a1662d9259d6967290c197f505d",
+            "short_sha": "b46ca60",
+            "url": "https://github.com/ifiokjr/monopi/commit/b46ca60a79336a1662d9259d6967290c197f505d",
+            "authored_at": "2026-09-13T12:06:57+01:00",
+            "committed_at": "2026-09-13T12:06:57+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "b46ca60a79336a1662d9259d6967290c197f505d",
+            "short_sha": "b46ca60",
+            "url": "https://github.com/ifiokjr/monopi/commit/b46ca60a79336a1662d9259d6967290c197f505d",
+            "authored_at": "2026-09-13T12:06:57+01:00",
+            "committed_at": "2026-09-13T12:06:57+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/feat-usage-tracker-zai-quota.md",
+      "summary": "Track Z.AI GLM Coding Plan usage",
+      "details": "Adds a `zai` provider probe to the usage tracker that queries Z.AI's monitor endpoint (`/api/monitor/usage/quota/limit`), surfacing the coding plan's 5-hour session and weekly (7d) quota windows as percentage-left bars with reset countdowns. The probe reads the API key from pi's `zai` auth entry or `ZAI_API_KEY`/`ZHIPU_API_KEY`, and falls back from `api.z.ai` to `open.bigmodel.cn` for China-region keys. GLM models under the `zai`, `zai-coding-plan`, `zhipuai`, and `zhipuai-coding-plan` provider slugs now attribute quota usage to the Z.AI card in the widget, dashboard, and `usage_report` output.",
+      "targets": [
+        {
+          "id": "monopi-group",
+          "kind": "group",
+          "bump": "minor",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "minor"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "f46c52e6232cf5ddcb4615c60aa30672e3a75578",
+            "short_sha": "f46c52e",
+            "url": "https://github.com/ifiokjr/monopi/commit/f46c52e6232cf5ddcb4615c60aa30672e3a75578",
+            "authored_at": "2026-09-09T14:17:14+01:00",
+            "committed_at": "2026-09-09T14:17:14+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "9c360bae1baa164fe21f5b0168c66565abcf6e27",
+            "short_sha": "9c360ba",
+            "url": "https://github.com/ifiokjr/monopi/commit/9c360bae1baa164fe21f5b0168c66565abcf6e27",
+            "authored_at": "2026-10-23T11:07:46+01:00",
+            "committed_at": "2026-10-23T11:07:46+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/fix-external-agent-cache-timestamp.md",
+      "summary": "Re-read external agents when the timestamp is unchanged",
+      "details": "External agent resolution cached a prompt until `mtime` changed. On filesystems that stamp back-to-back writes with the same `mtime`, editing `.pi/agents/<name>.md` and resolving again kept the previous system prompt. Cache checks now also compare file size and contents.",
+      "targets": [
+        {
+          "id": "monopi-group",
+          "kind": "group",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "0a6052b03b3e0e338a05090b070da0b8353da7bf",
+            "short_sha": "0a6052b",
+            "url": "https://github.com/ifiokjr/monopi/commit/0a6052b03b3e0e338a05090b070da0b8353da7bf",
+            "authored_at": "2026-11-18T09:41:05Z",
+            "committed_at": "2026-11-18T09:41:05Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "ee27856ee0352bb9bdb9d8c6991d6654525b5686",
+            "short_sha": "ee27856",
+            "url": "https://github.com/ifiokjr/monopi/commit/ee27856ee0352bb9bdb9d8c6991d6654525b5686",
+            "authored_at": "2026-11-29T20:47:49Z",
+            "committed_at": "2026-11-29T20:47:49Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/fix-publish-flag-wiring.md",
+      "summary": "Fix the GitHub release publish flag wiring",
+      "details": "The `PublishRelease` step checked `inputs.publish_release` after the release input was renamed to `publish`, so passing `--publish` never created the GitHub release object. The condition now follows the declared input, and the CI changeset check verifies release-preparation PRs by reproducing release preparation from the base commit instead of skipping by title.",
+      "targets": [
+        {
+          "id": "monopi-group",
+          "kind": "group",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "ee27856ee0352bb9bdb9d8c6991d6654525b5686",
+            "short_sha": "ee27856",
+            "url": "https://github.com/ifiokjr/monopi/commit/ee27856ee0352bb9bdb9d8c6991d6654525b5686",
+            "authored_at": "2026-11-29T20:47:49Z",
+            "committed_at": "2026-11-29T20:47:49Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "ee27856ee0352bb9bdb9d8c6991d6654525b5686",
+            "short_sha": "ee27856",
+            "url": "https://github.com/ifiokjr/monopi/commit/ee27856ee0352bb9bdb9d8c6991d6654525b5686",
+            "authored_at": "2026-11-29T20:47:49Z",
+            "committed_at": "2026-11-29T20:47:49Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/monochange-021-tooling.md",
+      "summary": "Update release tooling to monochange 0.21.0",
+      "details": "Use monochange 0.21.0 for workspace validation, changeset checks and release planning. The workspace package versions remain unchanged until the next normal release.",
+      "targets": [
+        {
+          "id": "monopi-group",
+          "kind": "group",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "9c360bae1baa164fe21f5b0168c66565abcf6e27",
+            "short_sha": "9c360ba",
+            "url": "https://github.com/ifiokjr/monopi/commit/9c360bae1baa164fe21f5b0168c66565abcf6e27",
+            "authored_at": "2026-10-23T11:07:46+01:00",
+            "committed_at": "2026-10-23T11:07:46+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "9c360bae1baa164fe21f5b0168c66565abcf6e27",
+            "short_sha": "9c360ba",
+            "url": "https://github.com/ifiokjr/monopi/commit/9c360bae1baa164fe21f5b0168c66565abcf6e27",
+            "authored_at": "2026-10-23T11:07:46+01:00",
+            "committed_at": "2026-10-23T11:07:46+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/publish-interactive-mode.md",
+      "summary": "Publish workflow supports interactive npm 2FA prompts",
+      "details": "`monochange run publish --interactive` runs the publish command with inherited stdio via the Command step's interactive input, so npm can prompt for 2FA and own the terminal. Without the flag the command runs non-interactively as before.",
+      "targets": [
+        {
+          "id": "monopi-group",
+          "kind": "group",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "7a262b8187451434e9250d4077e9c8d6441a0546",
+            "short_sha": "7a262b8",
+            "url": "https://github.com/ifiokjr/monopi/commit/7a262b8187451434e9250d4077e9c8d6441a0546",
+            "authored_at": "2026-08-28T21:56:04+01:00",
+            "committed_at": "2026-08-28T21:56:04+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "7a262b8187451434e9250d4077e9c8d6441a0546",
+            "short_sha": "7a262b8",
+            "url": "https://github.com/ifiokjr/monopi/commit/7a262b8187451434e9250d4077e9c8d6441a0546",
+            "authored_at": "2026-08-28T21:56:04+01:00",
+            "committed_at": "2026-08-28T21:56:04+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/release-tooling-followups.md",
+      "summary": "Release tooling follow-ups",
+      "details": "Track generated MonoChange release records in git (needed for tag and publish readiness), exclude them from the formatter, and skip the CI changeset gate for release-prepare commits.",
+      "targets": [
+        {
+          "id": "monopi-group",
+          "kind": "group",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "84f78f92f261771df4298d5d6df3af727beeaf9e",
+            "short_sha": "84f78f9",
+            "url": "https://github.com/ifiokjr/monopi/commit/84f78f92f261771df4298d5d6df3af727beeaf9e",
+            "authored_at": "2026-08-28T14:38:04+01:00",
+            "committed_at": "2026-08-28T14:38:04+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "ifiokotung@gmail.com"
+          },
+          "review_request": null
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "84f78f92f261771df4298d5d6df3af727beeaf9e",
+            "short_sha": "84f78f9",
+            "url": "https://github.com/ifiokjr/monopi/commit/84f78f92f261771df4298d5d6df3af727beeaf9e",
+            "authored_at": "2026-08-28T14:38:04+01:00",
+            "committed_at": "2026-08-28T14:38:04+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "ifiokotung@gmail.com"
+          },
+          "review_request": null
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/remove-ant-references.md",
+      "summary": "Remove remaining ant references",
+      "details": "Drop the ant emoji from the README title and remove the ant-themed round-1 logo exploration archive. The project identity is the pixel cluster + pi mark; no product content references the former mascot.",
+      "targets": [
+        {
+          "id": "monopi-group",
+          "kind": "group",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "d5d8ceee8d06acc5dd71a57a56e09afb49ed8fa2",
+            "short_sha": "d5d8cee",
+            "url": "https://github.com/ifiokjr/monopi/commit/d5d8ceee8d06acc5dd71a57a56e09afb49ed8fa2",
+            "authored_at": "2026-09-06T10:52:45+01:00",
+            "committed_at": "2026-09-06T10:52:45+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "d5d8ceee8d06acc5dd71a57a56e09afb49ed8fa2",
+            "short_sha": "d5d8cee",
+            "url": "https://github.com/ifiokjr/monopi/commit/d5d8ceee8d06acc5dd71a57a56e09afb49ed8fa2",
+            "authored_at": "2026-09-06T10:52:45+01:00",
+            "committed_at": "2026-09-06T10:52:45+01:00",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "related_issues": []
+      }
+    }
+  ],
+  "changelogs": [],
+  "provider": {
+    "kind": "github",
+    "owner": "ifiokjr",
+    "repo": "monopi",
+    "host": null
+  }
+}
