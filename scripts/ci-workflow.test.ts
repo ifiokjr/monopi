@@ -31,4 +31,12 @@ describe("CI workflow branch triggers", () => {
 			'"test:patch-coverage": "pnpm tsx ./scripts/check-patch-coverage.ts --threshold 100 --lcov coverage/lcov.info"',
 		);
 	});
+
+	it("verifies release-preparation PRs from base instead of skipping changeset checks by PR title", () => {
+		const workflow = readFileSync(workflowPath, "utf8");
+
+		expect(workflow).not.toContain("github.event.pull_request.title");
+		expect(workflow).toContain("verify deterministic release preparation from base");
+		expect(workflow).toContain("monochange.releaseRecord");
+	});
 });
