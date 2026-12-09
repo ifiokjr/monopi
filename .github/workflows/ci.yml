@@ -237,7 +237,7 @@ jobs:
         if: steps.changeset-check.outputs.verify_release_pr == 'true'
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22
+          node-version: "22.24.0"
           cache: pnpm
       - name: 🔐 verify deterministic release preparation from base
         if: steps.changeset-check.outputs.verify_release_pr == 'true'
@@ -402,7 +402,7 @@ jobs:
       - name: 🟢 setup node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22
+          node-version: "22.24.0"
       - name: 🐹 setup go
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
@@ -433,7 +433,7 @@ jobs:
       - name: 🟢 setup node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22
+          node-version: "22.24.0"
           cache: pnpm
       - name: 📦 install dependencies
         run: pnpm install --frozen-lockfile
@@ -452,7 +452,7 @@ jobs:
       - name: 🟢 setup node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22
+          node-version: "22.24.0"
           cache: pnpm
       - name: 📦 install dependencies
         run: pnpm install --frozen-lockfile
@@ -471,7 +471,7 @@ jobs:
       - name: 🟢 setup node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22
+          node-version: "22.24.0"
           cache: pnpm
       - name: 📦 install dependencies
         run: pnpm install --frozen-lockfile
@@ -492,7 +492,7 @@ jobs:
       - name: 🟢 setup node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22
+          node-version: "22.24.0"
           cache: pnpm
       - name: 📦 install dependencies
         run: pnpm install --frozen-lockfile
@@ -506,8 +506,8 @@ jobs:
     strategy:
       matrix:
         node:
-          - 22
-          - 24
+          - "22.24.0"
+          - "24.24.0"
     steps:
       - name: 📥 checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -543,7 +543,7 @@ jobs:
       - name: 🟢 setup node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22
+          node-version: "22.24.0"
           cache: pnpm
       - name: 📦 install dependencies
         run: pnpm install --frozen-lockfile
@@ -590,7 +590,7 @@ jobs:
       - name: 🟢 setup node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22
+          node-version: "22.24.0"
           cache: pnpm
       - name: 🤝 verify compatibility smoke suite
         env:
@@ -610,7 +610,7 @@ jobs:
       - name: 🟢 setup node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22
+          node-version: "22.24.0"
           cache: pnpm
       - name: 📦 install dependencies
         run: pnpm install --frozen-lockfile
@@ -694,7 +694,7 @@ jobs:
       - name: 🟢 setup node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22
+          node-version: "22.24.0"
           cache: pnpm
       - name: 📦 install workspace dependencies
         run: pnpm install --force --link-workspace-packages
