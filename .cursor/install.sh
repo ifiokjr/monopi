@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 if ! command -v node >/dev/null 2>&1; then
-	echo "node is required (>=22.19.0) and was not found on PATH" >&2
+	echo "node is required (>=22.24.0) and was not found on PATH" >&2
 	exit 1
 fi
 

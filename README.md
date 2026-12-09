@@ -445,7 +445,7 @@ Anthropic · OpenAI · Google Gemini · Groq · OpenRouter · xAI · Mistral
 
 ### Prerequisites
 
-- Node.js ≥ 22.19
+- Node.js ≥ 22.24.0
 - pnpm ≥ 10.33
 - MonoChange CLI (`pnpm mc`, also wrapped as `pnpm change`, `pnpm release`, and `pnpm publish`) for changesets and releases
 

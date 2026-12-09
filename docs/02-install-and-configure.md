@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- Node.js 22.19 or newer
+- Node.js 22.24.0 or newer
 - npm/npx available on your `PATH`
 - A supported terminal for Pi's interactive interface
 

@@ -69,7 +69,7 @@
 		"vitest": "^4.1.12"
 	},
 	"engines": {
-		"node": ">=22.19.0"
+		"node": ">=22.24.0"
 	},
 	"packageManager": "pnpm@12.16.1",
 	"pi": {
