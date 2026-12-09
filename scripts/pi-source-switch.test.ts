@@ -145,6 +145,35 @@ function createFakePnpmExecutable(logPath: string): string {
 	return executablePath;
 }
 
+// Node 24.24.0 keeps child_process on the original environment object.
+// Replacing `process.env` updates in-process reads and leaves spawned commands
+// on the previous PATH, so overrides have to be written onto the existing object.
+function applyProcessEnv(overrides: NodeJS.ProcessEnv | undefined): () => void {
+	if (!overrides) {
+		return () => {};
+	}
+
+	const previous = new Map<string, string | undefined>();
+	for (const [key, value] of Object.entries(overrides)) {
+		previous.set(key, process.env[key]);
+		if (value === undefined) {
+			delete process.env[key];
+		} else {
+			process.env[key] = value;
+		}
+	}
+
+	return () => {
+		for (const [key, value] of previous) {
+			if (value === undefined) {
+				delete process.env[key];
+			} else {
+				process.env[key] = value;
+			}
+		}
+	};
+}
+
 function runSwitcher(
 	args: string[],
 	options: {
@@ -155,12 +184,10 @@ function runSwitcher(
 	const stdout: string[] = [];
 	const stderr: string[] = [];
 	const originalArgv = process.argv;
-	const originalEnv = process.env;
 	const originalCwd = process.cwd();
 	const originalLog = console.log;
 	const originalError = console.error;
-
-	const nextEnv = { ...process.env, ...options.env };
+	const restoreEnv = applyProcessEnv(options.env);
 	let status = 0;
 
 	console.log = (...values) => {
@@ -170,7 +197,6 @@ function runSwitcher(
 		stderr.push(`${values.join(" ")}\n`);
 	};
 	process.argv = [process.execPath, "./scripts/pi-source-switch.mts", ...args];
-	process.env = nextEnv;
 
 	try {
 		if (options.cwd) {
@@ -183,7 +209,7 @@ function runSwitcher(
 		console.error(`\nError: ${message}`);
 	} finally {
 		process.argv = originalArgv;
-		process.env = originalEnv;
+		restoreEnv();
 		process.chdir(originalCwd);
 		console.log = originalLog;
 		console.error = originalError;

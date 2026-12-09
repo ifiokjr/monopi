@@ -37,7 +37,7 @@ overrides:
   "esbuild@<=0.24.2": ">=0.25.0"
   "drizzle-orm@<0.45.2": ">=0.45.2"
   shell-quote: 1.11.0
-  ws: 8.21.0
+  ws: 8.23.1
   "qs@<6.16.0": ">=6.16.0"
   "source-map-js@<1.2.2": ">=1.2.2"
   "proxy-addr@<2.0.8": ">=2.0.8"
@@ -57,3 +57,4 @@ minimumReleaseAgeExclude:
   - "@m-d-t/cli-win32-arm64-msvc@0.9.8"
   - "@m-d-t/cli-win32-x64-msvc@0.9.8"
   - "@m-d-t/cli@0.9.8"
+  - node-gyp@13.2.0
