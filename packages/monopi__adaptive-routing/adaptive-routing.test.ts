@@ -110,6 +110,7 @@ describe("adaptive routing extension", () => {
 			"before_agent_start",
 			{
 				type: "before_agent_start",
+				messageType: "user",
 				prompt: "Design a better settings page UI.",
 				systemPrompt: "system",
 			},
@@ -121,6 +122,31 @@ describe("adaptive routing extension", () => {
 			id: "gemini-2.5-flash",
 		});
 		expect(harness.notifications.some((item) => item.msg.includes("Adaptive route suggestion"))).toBe(false);
+		expect(harness.statusMap.has("adaptive-routing")).toBe(false);
+	});
+
+	it("keeps the active model and skips candidate lookup for a custom turn", async () => {
+		const settingsDir = join(tempAgentDir, "extensions", "adaptive-routing");
+		writeFileSync(join(settingsDir, "config.json"), JSON.stringify({ mode: "auto" }));
+		const harness = createExtensionHarness();
+		const model = sampleModel("google", "gemini-2.5-flash");
+		harness.ctx.model = model;
+		const getAvailable = vi.spyOn(harness.ctx.modelRegistry, "getAvailable");
+		adaptiveRoutingExtension(harness.pi as never);
+
+		await harness.emitAsync(
+			"before_agent_start",
+			{
+				type: "before_agent_start",
+				messageType: "custom",
+				message: { role: "custom", customType: "scheduled", content: "Run a check", display: false },
+			},
+			harness.ctx,
+		);
+		await harness.emitAsync("agent_end", { type: "agent_end" }, harness.ctx);
+
+		expect(harness.ctx.model).toBe(model);
+		expect(getAvailable).not.toHaveBeenCalled();
 		expect(harness.statusMap.has("adaptive-routing")).toBe(false);
 	});
 
@@ -186,6 +212,7 @@ describe("adaptive routing extension", () => {
 			"before_agent_start",
 			{
 				type: "before_agent_start",
+				messageType: "user",
 				prompt: "Design a better settings page UI.",
 				systemPrompt: "system",
 			},
@@ -219,6 +246,7 @@ describe("adaptive routing extension", () => {
 			"before_agent_start",
 			{
 				type: "before_agent_start",
+				messageType: "user",
 				prompt: "Design a better settings page UI.",
 				systemPrompt: "system",
 			},
@@ -499,12 +527,19 @@ describe("adaptive routing extension", () => {
 			"before_agent_start",
 			{
 				type: "before_agent_start",
+				messageType: "user",
 				prompt: "Design a better settings page UI.",
 				systemPrompt: "system",
 			},
 			harness.ctx,
 		);
 		await vi.advanceTimersByTimeAsync(3200);
+		await harness.emitAsync("agent_end", { type: "agent_end" }, harness.ctx);
+		await harness.emitAsync(
+			"before_agent_start",
+			{ type: "before_agent_start", messageType: "custom", message: { role: "custom", content: "Follow up" } },
+			harness.ctx,
+		);
 		await harness.emitAsync("agent_end", { type: "agent_end" }, harness.ctx);
 		await harness.commands.get("route stats")?.handler?.("", harness.ctx as never);
 
@@ -574,7 +609,7 @@ describe("adaptive routing extension", () => {
 
 		await harness.emitAsync(
 			"before_agent_start",
-			{ type: "before_agent_start", prompt: "Continue the refactor.", systemPrompt: "system" },
+			{ type: "before_agent_start", messageType: "user", prompt: "Continue the refactor.", systemPrompt: "system" },
 			harness.ctx,
 		);
 
@@ -617,7 +652,7 @@ describe("adaptive routing extension", () => {
 
 		await harness.emitAsync(
 			"before_agent_start",
-			{ type: "before_agent_start", prompt: "Continue the refactor.", systemPrompt: "system" },
+			{ type: "before_agent_start", messageType: "user", prompt: "Continue the refactor.", systemPrompt: "system" },
 			harness.ctx,
 		);
 
@@ -656,7 +691,7 @@ describe("adaptive routing extension", () => {
 
 		await harness.emitAsync(
 			"before_agent_start",
-			{ type: "before_agent_start", prompt: "Continue the refactor.", systemPrompt: "system" },
+			{ type: "before_agent_start", messageType: "user", prompt: "Continue the refactor.", systemPrompt: "system" },
 			harness.ctx,
 		);
 
@@ -692,7 +727,7 @@ describe("adaptive routing extension", () => {
 
 		await harness.emitAsync(
 			"before_agent_start",
-			{ type: "before_agent_start", prompt: "Continue the refactor.", systemPrompt: "system" },
+			{ type: "before_agent_start", messageType: "user", prompt: "Continue the refactor.", systemPrompt: "system" },
 			harness.ctx,
 		);
 
@@ -783,7 +818,7 @@ describe("adaptive routing extension", () => {
 
 		await harness.emitAsync(
 			"before_agent_start",
-			{ type: "before_agent_start", prompt: "Continue the refactor.", systemPrompt: "system" },
+			{ type: "before_agent_start", messageType: "user", prompt: "Continue the refactor.", systemPrompt: "system" },
 			harness.ctx,
 		);
 
@@ -830,7 +865,7 @@ describe("adaptive routing extension", () => {
 
 		await harness.emitAsync(
 			"before_agent_start",
-			{ type: "before_agent_start", prompt: "Continue the refactor.", systemPrompt: "system" },
+			{ type: "before_agent_start", messageType: "user", prompt: "Continue the refactor.", systemPrompt: "system" },
 			harness.ctx,
 		);
 
@@ -868,7 +903,7 @@ describe("adaptive routing extension", () => {
 
 		await harness.emitAsync(
 			"before_agent_start",
-			{ type: "before_agent_start", prompt: "Continue the refactor.", systemPrompt: "system" },
+			{ type: "before_agent_start", messageType: "user", prompt: "Continue the refactor.", systemPrompt: "system" },
 			harness.ctx,
 		);
 
@@ -897,7 +932,7 @@ describe("adaptive routing extension", () => {
 
 		await harness.emitAsync(
 			"before_agent_start",
-			{ type: "before_agent_start", prompt: "Continue the refactor.", systemPrompt: "system" },
+			{ type: "before_agent_start", messageType: "user", prompt: "Continue the refactor.", systemPrompt: "system" },
 			harness.ctx,
 		);
 
@@ -1009,7 +1044,7 @@ describe("adaptive routing manual selection pinning", () => {
 	async function startTurn(harness: ReturnType<typeof createExtensionHarness>, prompt: string) {
 		await harness.emitAsync(
 			"before_agent_start",
-			{ type: "before_agent_start", prompt, systemPrompt: "system" },
+			{ type: "before_agent_start", messageType: "user", prompt, systemPrompt: "system" },
 			harness.ctx,
 		);
 	}

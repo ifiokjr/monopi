@@ -920,17 +920,17 @@ export default function diagnosticsExtension(pi: ExtensionAPI): void {
 
 	pi.on("before_agent_start", (event, ctx) => {
 		activeCtx = ctx;
-		const now = Date.now();
-		const promptPreview = summarizePrompt(event.prompt, event.images);
 		if (!enabled) {
 			pendingUserPrompts.length = 0;
 			activePromptRuns.push(null);
 			return;
 		}
-		if (!hasUserPromptContent(event.prompt, event.images)) {
+		if (event.messageType !== "user" || !hasUserPromptContent(event.prompt, event.images)) {
 			activePromptRuns.push(null);
 			return;
 		}
+		const now = Date.now();
+		const promptPreview = summarizePrompt(event.prompt, event.images);
 		const pendingPrompt = consumePendingUserPrompt(pendingUserPrompts, promptPreview, now);
 		if (!pendingPrompt) {
 			activePromptRuns.push(null);

@@ -39,6 +39,11 @@ afterEach(() => {
 });
 
 describe("verify pi compatibility script", () => {
+	it("checks both compatibility lanes at Pi 1.8.0", () => {
+		expect(MIN_VERSION).toBe("1.8.0");
+		expect(CURRENT_VERSION).toBe("1.8.0");
+	});
+
 	it("includes the diagnostics smoke test in compatibility runs", () => {
 		expect(SMOKE_TESTS).toContain("packages/monopi__diagnostics/tests/smoke.test.ts");
 	});

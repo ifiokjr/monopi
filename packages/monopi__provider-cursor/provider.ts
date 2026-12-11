@@ -5,7 +5,10 @@ import {
 	calculateCost,
 	type Context,
 	createAssistantMessageEventStream,
+	getCurrentTools,
 	type Model,
+	normalizeContext,
+	parseToolCallArguments,
 	type SimpleStreamOptions,
 	type ToolCall,
 } from "@earendil-works/pi-ai";
@@ -106,7 +109,8 @@ export const streamSimpleCursor = (
 	(async () => {
 		try {
 			cleanupCursorRuntimeState();
-			const parsed = parseCursorConversation(context);
+			const transcript = normalizeContext(context);
+			const parsed = parseCursorConversation(transcript);
 			const conversationKey = deriveConversationKey(options?.sessionId, parsed.seed);
 			const bridgeKey = deriveBridgeKey(conversationKey, model.id);
 
@@ -139,7 +143,7 @@ export const streamSimpleCursor = (
 				modelId: model.id,
 				conversationId,
 				parsed,
-				tools: context.tools,
+				tools: getCurrentTools(transcript.messages),
 				conversationState: stateRecord,
 			});
 			options?.onPayload?.(
@@ -294,7 +298,7 @@ async function streamConnection(runtime: RuntimeOptions, run: ActiveCursorRun): 
 									type: "toolCall",
 									id: pendingExec.toolCallId,
 									name: pendingExec.toolName,
-									arguments: parseToolArguments(pendingExec.decodedArgs),
+									...parseToolCallArguments(pendingExec.decodedArgs),
 								},
 								pendingExec.decodedArgs,
 							);
@@ -606,15 +610,6 @@ function finalizeUsage(model: Model<string>, output: AssistantMessage, state: St
 
 function toFrame(payload: Uint8Array): Uint8Array {
 	return frameConnectMessage(payload);
-}
-
-function parseToolArguments(rawArguments: string): Record<string, unknown> {
-	try {
-		const parsed = JSON.parse(rawArguments) as Record<string, unknown>;
-		return parsed && typeof parsed === "object" ? parsed : {};
-	} catch {
-		return {};
-	}
 }
 
 class CursorOutputEmitter {

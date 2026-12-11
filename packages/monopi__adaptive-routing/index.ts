@@ -252,17 +252,15 @@ export default function adaptiveRoutingExtension(pi: ExtensionAPI) {
 	});
 
 	pi.on("agent_end", async (_event, _ctx) => {
-		if (!runtime.lastDecision?.id) {
+		const startedAt = runtime.lastDecisionStartedAt;
+		if (!runtime.lastDecision?.id || startedAt === undefined) {
 			return;
 		}
 		const now = Date.now();
 		appendTelemetryEvent(readAdaptiveRoutingConfig().telemetry, {
 			completed: true,
 			decisionId: runtime.lastDecision.id,
-			durationMs:
-				typeof runtime.lastDecisionStartedAt === "number"
-					? Math.max(0, now - runtime.lastDecisionStartedAt)
-					: undefined,
+			durationMs: Math.max(0, now - startedAt),
 			selectedModel: runtime.lastDecision.selectedModel,
 			timestamp: now,
 			turnCount: runtime.lastDecisionTurnCount,
@@ -277,6 +275,10 @@ export default function adaptiveRoutingExtension(pi: ExtensionAPI) {
 	});
 
 	pi.on("before_agent_start", async (event, ctx) => {
+		if (event.messageType !== "user") {
+			return;
+		}
+
 		const config = readAdaptiveRoutingConfig();
 		runtime.state = readAdaptiveRoutingState();
 		const mode = runtime.state.mode ?? config.mode;

@@ -576,10 +576,10 @@ jobs:
     strategy:
       matrix:
         include:
-          - label: min-0.84.1
-            version: 0.84.1
-          - label: current-0.84.1
-            version: 0.84.1
+          - label: min-1.8.0
+            version: 1.8.0
+          - label: current-1.8.0
+            version: 1.8.0
     steps:
       - name: 📥 checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

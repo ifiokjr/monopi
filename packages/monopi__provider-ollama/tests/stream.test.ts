@@ -1,6 +1,6 @@
 import type { AddressInfo } from "node:net";
 
-import { type Model } from "@earendil-works/pi-ai";
+import { type Model, normalizeContext } from "@earendil-works/pi-ai";
 import {
 	registerApiProvider,
 	resetApiProviders,
@@ -150,7 +150,7 @@ describe("ollama glm cloud streaming", () => {
 			const payloads: ChatCompletionPayload[] = [];
 			const result = await streamSimpleOpenAICompletions(
 				createCloudGlmModel(backend.apiUrl),
-				{
+				normalizeContext({
 					messages: [
 						{
 							role: "user",
@@ -158,7 +158,7 @@ describe("ollama glm cloud streaming", () => {
 							timestamp: Date.now(),
 						},
 					],
-				},
+				}),
 				{
 					apiKey: "test-key",
 					reasoning: "medium",
@@ -189,7 +189,7 @@ describe("ollama glm cloud streaming", () => {
 			const payloads: ChatCompletionPayload[] = [];
 			const result = await streamSimpleOpenAICompletions(
 				createCloudGlmModel(backend.apiUrl),
-				{
+				normalizeContext({
 					messages: [
 						{
 							role: "user",
@@ -197,7 +197,7 @@ describe("ollama glm cloud streaming", () => {
 							timestamp: Date.now(),
 						},
 					],
-				},
+				}),
 				{
 					apiKey: "test-key",
 					onPayload: (payload) => {
@@ -252,6 +252,7 @@ describe("ollama glm cloud streaming", () => {
 			const result = await streamSimple(
 				createCloudGlmModel(backend.apiUrl),
 				{
+					systemPrompt: "Keep responses brief.",
 					messages: [
 						{
 							role: "user",
@@ -267,6 +268,10 @@ describe("ollama glm cloud streaming", () => {
 			expect(backend.requests[0]).toMatchObject({
 				model: "glm-5.1",
 				thinking: { type: "disabled" },
+				messages: [
+					{ role: "system", content: "Keep responses brief." },
+					{ role: "user", content: "Reply with exactly: OK" },
+				],
 			});
 		} finally {
 			await backend.close();

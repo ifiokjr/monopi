@@ -579,7 +579,7 @@ export default function (pi: ExtensionAPI) {
 	let overlayRefreshTimer: ReturnType<typeof setTimeout> | null = null;
 
 	const mdTheme = getMarkdownTheme();
-	let renderedAnswerCache = new WeakMap<BtwDetails, { width: number; answer: string; lines: string[] }>();
+	let renderedAnswerCache = new WeakMap<BtwDetails, { width: number; answer: string; lines: readonly string[] }>();
 
 	function createConversationId(): string {
 		conversationSequence++;
@@ -614,7 +614,7 @@ export default function (pi: ExtensionAPI) {
 		return model ? `${model.provider}/${model.id}` : "none";
 	}
 
-	function renderMarkdownLines(text: string, width: number): string[] {
+	function renderMarkdownLines(text: string, width: number): readonly string[] {
 		if (!text) return [];
 		try {
 			const md = new Markdown(text, 0, 0, mdTheme);
@@ -635,7 +635,7 @@ export default function (pi: ExtensionAPI) {
 		}
 	}
 
-	function renderCompletedAnswer(item: BtwDetails, width: number): string[] {
+	function renderCompletedAnswer(item: BtwDetails, width: number): readonly string[] {
 		const cached = renderedAnswerCache.get(item);
 		if (cached && cached.width === width && cached.answer === item.answer) {
 			return cached.lines;

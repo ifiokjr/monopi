@@ -15,7 +15,7 @@ const theme: ThemeStub = {
 	bold: (text: string) => text,
 };
 
-function renderText(component: { render: (width: number) => string[] }, width = 200): string {
+function renderText(component: { render: (width: number) => readonly string[] }, width = 200): string {
 	return component.render(width).join("\n");
 }
 
@@ -498,6 +498,7 @@ describe("diagnostics extension", () => {
 			"before_agent_start",
 			{
 				type: "before_agent_start",
+				messageType: "user",
 				prompt: "Investigate the flaky test timeout in CI.",
 				images: [],
 			},
@@ -638,6 +639,7 @@ describe("diagnostics extension", () => {
 			"before_agent_start",
 			{
 				type: "before_agent_start",
+				messageType: "user",
 				prompt: "Run the failing tests.",
 				images: [],
 			},
@@ -734,6 +736,7 @@ describe("diagnostics extension", () => {
 			"before_agent_start",
 			{
 				type: "before_agent_start",
+				messageType: "user",
 				prompt: "Should not start while disabled",
 				images: [],
 			},
@@ -777,6 +780,7 @@ describe("diagnostics extension", () => {
 			"before_agent_start",
 			{
 				type: "before_agent_start",
+				messageType: "user",
 				prompt: "",
 				images: [],
 			},
@@ -803,7 +807,19 @@ describe("diagnostics extension", () => {
 		);
 		harness.emit(
 			"before_agent_start",
-			{ type: "before_agent_start", prompt: "Scheduled follow-up", images: [] },
+			{
+				type: "before_agent_start",
+				messageType: "custom",
+				message: { role: "custom", customType: "scheduled", content: "Scheduled follow-up", display: true },
+			},
+			harness.ctx,
+		);
+		harness.emit("agent_end", { type: "agent_end", messages: [] }, harness.ctx);
+		expect(harness.messages).toHaveLength(0);
+
+		harness.emit(
+			"before_agent_start",
+			{ type: "before_agent_start", messageType: "user", prompt: "Scheduled follow-up", images: [] },
 			harness.ctx,
 		);
 		harness.emit(
@@ -845,6 +861,7 @@ describe("diagnostics extension", () => {
 			"before_agent_start",
 			{
 				type: "before_agent_start",
+				messageType: "user",
 				prompt: "Implement the feature",
 				images: [],
 			},
@@ -970,6 +987,7 @@ describe("diagnostics extension", () => {
 			"before_agent_start",
 			{
 				type: "before_agent_start",
+				messageType: "user",
 				prompt: '<skill name="debug-helper">Lots of instructions</skill>\n\ndiagnose CI',
 				images: [],
 			},
@@ -1021,7 +1039,7 @@ describe("diagnostics extension", () => {
 		await vi.advanceTimersByTimeAsync(30 * 60_000 + 1);
 		staleHarness.emit(
 			"before_agent_start",
-			{ type: "before_agent_start", prompt: "Old prompt", images: [] },
+			{ type: "before_agent_start", messageType: "user", prompt: "Old prompt", images: [] },
 			staleHarness.ctx,
 		);
 		staleHarness.emit(
@@ -1047,7 +1065,7 @@ describe("diagnostics extension", () => {
 		}
 		boundedHarness.emit(
 			"before_agent_start",
-			{ type: "before_agent_start", prompt: "Prompt 0", images: [] },
+			{ type: "before_agent_start", messageType: "user", prompt: "Prompt 0", images: [] },
 			boundedHarness.ctx,
 		);
 		boundedHarness.emit(
@@ -1062,7 +1080,7 @@ describe("diagnostics extension", () => {
 
 		boundedHarness.emit(
 			"before_agent_start",
-			{ type: "before_agent_start", prompt: "Prompt 8", images: [] },
+			{ type: "before_agent_start", messageType: "user", prompt: "Prompt 8", images: [] },
 			boundedHarness.ctx,
 		);
 		boundedHarness.emit(
@@ -1112,6 +1130,7 @@ describe("diagnostics extension", () => {
 			"before_agent_start",
 			{
 				type: "before_agent_start",
+				messageType: "user",
 				prompt: "User task",
 				images: [],
 			},
@@ -1129,7 +1148,7 @@ describe("diagnostics extension", () => {
 		);
 		harness.emit(
 			"before_agent_start",
-			{ type: "before_agent_start", prompt: "Scheduled task", images: [] },
+			{ type: "before_agent_start", messageType: "user", prompt: "Scheduled task", images: [] },
 			harness.ctx,
 		);
 		harness.emit(
@@ -1213,6 +1232,7 @@ describe("diagnostics extension", () => {
 			"before_agent_start",
 			{
 				type: "before_agent_start",
+				messageType: "user",
 				prompt: undefined,
 				images: ["img"],
 			},

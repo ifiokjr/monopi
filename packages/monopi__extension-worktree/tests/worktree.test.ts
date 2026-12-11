@@ -268,13 +268,19 @@ describe("worktree extension", () => {
 		expect(String(harness.messages.at(-1)?.content)).toContain("/worktree open");
 	});
 
-	it("registers the worktree tool alongside commands", () => {
+	it("registers the worktree tool and returns Pi's tool-result shape for errors", async () => {
 		const harness = createExtensionHarness();
 		worktreeExtension(harness.pi as never);
 		expect(harness.tools.has("worktree")).toBe(true);
 		const tool = harness.tools.get("worktree");
 		expect(tool?.name).toBe("worktree");
 		expect(tool?.parameters).toBeDefined();
+		const result = await tool.execute("test-call", { action: "create" }, undefined, undefined, harness.ctx);
+		expect(result).toStrictEqual({
+			content: [{ type: "text", text: "Error: branch is required for create action." }],
+			details: undefined,
+			isError: true,
+		});
 	});
 
 	it("refuses to clean external worktrees by default", async () => {
