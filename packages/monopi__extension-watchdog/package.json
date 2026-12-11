@@ -1,6 +1,6 @@
 {
 	"name": "@monopi/extension-watchdog",
-	"version": "0.6.2",
+	"version": "0.7.0",
 	"description": "Monopi watchdog pi extension.",
 	"keywords": [
 		"pi-package"
@@ -23,7 +23,7 @@
 	],
 	"type": "module",
 	"dependencies": {
-		"@monopi/extension-shared": "0.6.2"
+		"@monopi/extension-shared": "0.7.0"
 	},
 	"peerDependencies": {
 		"@earendil-works/pi-agent-core": ">=1.8.0",

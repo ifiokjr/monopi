@@ -1,0 +1,1060 @@
+{
+  "schema_version": "0.10",
+  "kind": "monochange.releaseRecord",
+  "created_at": "2026-12-11T08:11:06Z",
+  "command": "release",
+  "version": "0.7.0",
+  "versions": {
+    "monopi-group": "0.7.0"
+  },
+  "release_targets": [
+    {
+      "id": "monopi-group",
+      "kind": "group",
+      "version": "0.7.0",
+      "version_format": "primary",
+      "tag": true,
+      "release": true,
+      "tag_name": "v0.7.0",
+      "rendered_title": "v0.7.0 (2026-12-11)",
+      "rendered_changelog_title": "[0.7.0](https://github.com/ifiokjr/monopi/releases/tag/v0.7.0) (2026-12-11)",
+      "members": [
+        "@monopi/adaptive-routing",
+        "@monopi/agents",
+        "@monopi/analytics-dashboard",
+        "@monopi/analytics-db",
+        "@monopi/analytics-extension",
+        "@monopi/background-tasks",
+        "@monopi/cli",
+        "@monopi/core",
+        "@monopi/provider-cursor",
+        "@monopi/diagnostics",
+        "@monopi/docs",
+        "@monopi/extension-answer",
+        "@monopi/extension-prompt-modes",
+        "@monopi/extension-files",
+        "@monopi/extension-goal",
+        "@monopi/extension-review",
+        "@monopi/extension-todos",
+        "@monopi/extension-watchdog",
+        "@monopi/extension-btw",
+        "@monopi/extension-compact-header",
+        "@monopi/extension-custom-footer",
+        "@monopi/extension-external-editor",
+        "@monopi/extension-git-guard",
+        "@monopi/extension-scheduler",
+        "@monopi/extension-shell-format",
+        "@monopi/extension-tool-metadata",
+        "@monopi/extension-usage-tracker",
+        "@monopi/extension-worktree",
+        "@monopi/extension-shared",
+        "@monopi/context",
+        "@monopi/monopi",
+        "monopi",
+        "@monopi/provider-ollama",
+        "@monopi/bash-live-view",
+        "@monopi/pretty",
+        "@monopi/remote-tailscale",
+        "@monopi/provider-catalog",
+        "@monopi/shared-qna",
+        "@monopi/skills",
+        "@monopi/subagents",
+        "@monopi/web-client",
+        "@monopi/web-remote",
+        "@monopi/web-server",
+        "@monopi/db"
+      ]
+    }
+  ],
+  "released_packages": [
+    "@monopi/adaptive-routing",
+    "@monopi/agents",
+    "@monopi/analytics-dashboard",
+    "@monopi/analytics-db",
+    "@monopi/analytics-extension",
+    "@monopi/background-tasks",
+    "@monopi/bash-live-view",
+    "@monopi/cli",
+    "@monopi/context",
+    "@monopi/core",
+    "@monopi/db",
+    "@monopi/diagnostics",
+    "@monopi/docs",
+    "@monopi/extension-answer",
+    "@monopi/extension-btw",
+    "@monopi/extension-compact-header",
+    "@monopi/extension-custom-footer",
+    "@monopi/extension-external-editor",
+    "@monopi/extension-files",
+    "@monopi/extension-git-guard",
+    "@monopi/extension-goal",
+    "@monopi/extension-prompt-modes",
+    "@monopi/extension-review",
+    "@monopi/extension-scheduler",
+    "@monopi/extension-shared",
+    "@monopi/extension-shell-format",
+    "@monopi/extension-todos",
+    "@monopi/extension-tool-metadata",
+    "@monopi/extension-usage-tracker",
+    "@monopi/extension-watchdog",
+    "@monopi/extension-worktree",
+    "@monopi/monopi",
+    "@monopi/pretty",
+    "@monopi/provider-catalog",
+    "@monopi/provider-cursor",
+    "@monopi/provider-ollama",
+    "@monopi/remote-tailscale",
+    "@monopi/shared-qna",
+    "@monopi/skills",
+    "@monopi/subagents",
+    "@monopi/web-client",
+    "@monopi/web-remote",
+    "@monopi/web-server",
+    "monopi"
+  ],
+  "changed_files": [
+    "packages/monopi/package.json",
+    "packages/monopi__adaptive-routing/package.json",
+    "packages/monopi__agents/package.json",
+    "packages/monopi__analytics-dashboard/package.json",
+    "packages/monopi__analytics-db/package.json",
+    "packages/monopi__analytics-extension/package.json",
+    "packages/monopi__background-tasks/package.json",
+    "packages/monopi__bash-live-view/package.json",
+    "packages/monopi__cli/package.json",
+    "packages/monopi__context/package.json",
+    "packages/monopi__core/package.json",
+    "packages/monopi__db/package.json",
+    "packages/monopi__diagnostics/package.json",
+    "packages/monopi__docs/package.json",
+    "packages/monopi__extension-answer/package.json",
+    "packages/monopi__extension-btw/package.json",
+    "packages/monopi__extension-compact-header/package.json",
+    "packages/monopi__extension-custom-footer/package.json",
+    "packages/monopi__extension-external-editor/package.json",
+    "packages/monopi__extension-files/package.json",
+    "packages/monopi__extension-git-guard/package.json",
+    "packages/monopi__extension-goal/package.json",
+    "packages/monopi__extension-prompt-modes/package.json",
+    "packages/monopi__extension-review/package.json",
+    "packages/monopi__extension-scheduler/package.json",
+    "packages/monopi__extension-shared/package.json",
+    "packages/monopi__extension-shell-format/package.json",
+    "packages/monopi__extension-todos/package.json",
+    "packages/monopi__extension-tool-metadata/package.json",
+    "packages/monopi__extension-usage-tracker/package.json",
+    "packages/monopi__extension-watchdog/package.json",
+    "packages/monopi__extension-worktree/package.json",
+    "packages/monopi__monopi/package.json",
+    "packages/monopi__pretty/package.json",
+    "packages/monopi__provider-catalog/package.json",
+    "packages/monopi__provider-cursor/package.json",
+    "packages/monopi__provider-ollama/package.json",
+    "packages/monopi__remote-tailscale/package.json",
+    "packages/monopi__shared-qna/package.json",
+    "packages/monopi__skills/package.json",
+    "packages/monopi__subagents/package.json",
+    "packages/monopi__web-client/package.json",
+    "packages/monopi__web-remote/package.json",
+    "packages/monopi__web-server/package.json",
+    "pnpm-lock.yaml"
+  ],
+  "package_publications": [
+    {
+      "package": "@monopi/adaptive-routing",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/agents",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/analytics-db",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/analytics-extension",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/background-tasks",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/bash-live-view",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/cli",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/context",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/core",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/db",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/diagnostics",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-answer",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-btw",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-compact-header",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-custom-footer",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-external-editor",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-files",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-git-guard",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-goal",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-prompt-modes",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-review",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-scheduler",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-shared",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-shell-format",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-todos",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-tool-metadata",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-usage-tracker",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-watchdog",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/extension-worktree",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/monopi",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/pretty",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/provider-catalog",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/provider-cursor",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/provider-ollama",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/remote-tailscale",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/shared-qna",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/skills",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/subagents",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/web-client",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/web-remote",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "@monopi/web-server",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "monopi",
+      "ecosystem": "npm",
+      "registry": "npm",
+      "version": "0.7.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    }
+  ],
+  "updated_changelogs": [],
+  "deleted_changesets": [
+    ".changeset/bump-mdt-cli-0-9-10.md",
+    ".changeset/fix-react-router-and-vite-advisories.md",
+    ".changeset/fix-ws-and-node-gyp-advisories.md",
+    ".changeset/require-pi-1-8-0.md"
+  ],
+  "changesets": [
+    {
+      "path": ".changeset/bump-mdt-cli-0-9-10.md",
+      "summary": "Update @m-d-t/cli to 0.9.10",
+      "details": "Bump the pinned MDT CLI from 0.9.8 to 0.9.10.",
+      "targets": [
+        {
+          "id": "monopi-group",
+          "kind": "group",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "800e382742f4f8dff8ff05d682ed067e473a1917",
+            "short_sha": "800e382",
+            "url": "https://github.com/ifiokjr/monopi/commit/800e382742f4f8dff8ff05d682ed067e473a1917",
+            "authored_at": "2026-12-11T08:07:47Z",
+            "committed_at": "2026-12-11T08:07:47Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "800e382742f4f8dff8ff05d682ed067e473a1917",
+            "short_sha": "800e382",
+            "url": "https://github.com/ifiokjr/monopi/commit/800e382742f4f8dff8ff05d682ed067e473a1917",
+            "authored_at": "2026-12-11T08:07:47Z",
+            "committed_at": "2026-12-11T08:07:47Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/fix-react-router-and-vite-advisories.md",
+      "summary": "Patch react-router and Vite security advisories",
+      "details": "Update the documentation site to `react-router` 8.5.3, which includes the 8.5.1 fix for GHSA-2rq8-3rm6-2w8f / CVE-2026-139995 (unbounded server route-manifest expansion). Pin every resolved Vite copy on the 8.1 line to 8.1.7, the fixed release for CVE-2026-140097. Pin vulnerable `cross-spawn` 7.0.x copies to 7.1.2 so GHSA-ghv9-86vm-4v8m no longer fails the production audit.",
+      "targets": [
+        {
+          "id": "monopi-group",
+          "kind": "group",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "b7b9b4c94f0ec05e5a07b08473566993e0135b01",
+            "short_sha": "b7b9b4c",
+            "url": "https://github.com/ifiokjr/monopi/commit/b7b9b4c94f0ec05e5a07b08473566993e0135b01",
+            "authored_at": "2026-12-01T10:03:41Z",
+            "committed_at": "2026-12-01T10:03:41Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "b7b9b4c94f0ec05e5a07b08473566993e0135b01",
+            "short_sha": "b7b9b4c",
+            "url": "https://github.com/ifiokjr/monopi/commit/b7b9b4c94f0ec05e5a07b08473566993e0135b01",
+            "authored_at": "2026-12-01T10:03:41Z",
+            "committed_at": "2026-12-01T10:03:41Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/fix-ws-and-node-gyp-advisories.md",
+      "summary": "Patch ws and node-gyp tar security advisories",
+      "details": "Update `ws` to `8.23.2` in the workspace and the published web-server manifest to address GHSA-37g9-w4hg-h9qr. Update the development dependency `node-gyp` to `^13.2.0` to resolve `tar` at `8.0.2` or later and address its security advisories. Public `@earendil-works/pi-*` peer floors remain `>=0.84.1`. Raising them is a separate breaking migration.",
+      "targets": [
+        {
+          "id": "monopi-group",
+          "kind": "group",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "cff53124a524d82a29969a41a1ca2f1d391085f3",
+            "short_sha": "cff5312",
+            "url": "https://github.com/ifiokjr/monopi/commit/cff53124a524d82a29969a41a1ca2f1d391085f3",
+            "authored_at": "2026-12-11T07:45:18Z",
+            "committed_at": "2026-12-11T07:45:18Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "cff53124a524d82a29969a41a1ca2f1d391085f3",
+            "short_sha": "cff5312",
+            "url": "https://github.com/ifiokjr/monopi/commit/cff53124a524d82a29969a41a1ca2f1d391085f3",
+            "authored_at": "2026-12-11T07:45:18Z",
+            "committed_at": "2026-12-11T07:45:18Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/require-pi-1-8-0.md",
+      "summary": "Require Pi 1.8.0 or later",
+      "details": "Upgrade Pi from 0.84.1 to at least 1.8.0 before installing these packages. Pi 1.8.0 replaces the vulnerable cross-spawn 7.0.6 dependency (GHSA-ghv9-86vm-4v8m) with 7.1.2 in downstream installations. The routing, diagnostics, Cursor, and Ollama extensions use the Pi 1.8.0 turn and provider APIs.",
+      "targets": [
+        {
+          "id": "monopi-group",
+          "kind": "group",
+          "bump": "major",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "major"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "5ff125c6055a6a135725b375e955dd2a44675161",
+            "short_sha": "5ff125c",
+            "url": "https://github.com/ifiokjr/monopi/commit/5ff125c6055a6a135725b375e955dd2a44675161",
+            "authored_at": "2026-12-11T08:01:37Z",
+            "committed_at": "2026-12-11T08:01:37Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "5ff125c6055a6a135725b375e955dd2a44675161",
+            "short_sha": "5ff125c",
+            "url": "https://github.com/ifiokjr/monopi/commit/5ff125c6055a6a135725b375e955dd2a44675161",
+            "authored_at": "2026-12-11T08:01:37Z",
+            "committed_at": "2026-12-11T08:01:37Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "related_issues": []
+      }
+    }
+  ],
+  "changelogs": [],
+  "provider": {
+    "kind": "github",
+    "owner": "ifiokjr",
+    "repo": "monopi",
+    "host": null
+  }
+}
