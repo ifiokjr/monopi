@@ -1,4 +1,3 @@
-import { StringEnum } from "@earendil-works/pi-ai";
 /**
  * This extension stores todo items as files under <todo-dir> (defaults to .pi/todos,
  * or the path in PI_TODO_PATH).  Each todo is a standalone markdown file named
@@ -106,7 +105,7 @@ type KeybindingMatcher = {
 };
 
 const TodoParams = Type.Object({
-	action: StringEnum(["list", "list-all", "get", "create", "update", "append", "delete", "claim", "release"] as const),
+	action: Type.Enum(["list", "list-all", "get", "create", "update", "append", "delete", "claim", "release"]),
 	id: Type.Optional(Type.String({ description: "Todo id (TODO-<hex> or raw hex filename)" })),
 	title: Type.Optional(Type.String({ description: "Short summary shown in lists" })),
 	status: Type.Optional(Type.String({ description: "Todo status" })),
@@ -1758,7 +1757,7 @@ export default function todosExtension(pi: ExtensionAPI) {
 				let actionMenu: TodoActionMenuComponent | null = null;
 				let deleteConfirm: TodoDeleteConfirmComponent | null = null;
 				let activeComponent: {
-					render: (width: number) => string[];
+					render: (width: number) => readonly string[];
 					invalidate: () => void;
 					handleInput?: (data: string) => void;
 					focused?: boolean;
@@ -1767,7 +1766,7 @@ export default function todosExtension(pi: ExtensionAPI) {
 
 				const setActiveComponent = (
 					component: {
-						render: (width: number) => string[];
+						render: (width: number) => readonly string[];
 						invalidate: () => void;
 						handleInput?: (data: string) => void;
 						focused?: boolean;

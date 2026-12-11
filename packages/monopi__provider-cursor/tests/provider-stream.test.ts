@@ -1,3 +1,4 @@
+import { normalizeContext } from "@earendil-works/pi-ai";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const providerMocks = vi.hoisted(() => {
@@ -105,7 +106,8 @@ vi.mock("@bufbuild/protobuf", () => ({
 	toBinary: providerMocks.toBinary,
 }));
 
-vi.mock("@earendil-works/pi-ai", () => ({
+vi.mock("@earendil-works/pi-ai", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@earendil-works/pi-ai")>()),
 	calculateCost: providerMocks.calculateCost,
 	createAssistantMessageEventStream: providerMocks.createAssistantMessageEventStream,
 }));
@@ -360,7 +362,16 @@ describe("streamSimpleCursor", () => {
 
 		const stream = streamSimpleCursor(
 			createModel() as never,
-			createContext() as never,
+			normalizeContext({
+				messages: [
+					{
+						role: "system",
+						content: "Use tools when needed.",
+						timestamp: 0,
+						toolsAdded: [{ name: "echo", description: "Echo text", parameters: { type: "object" } }],
+					},
+				],
+			}),
 			{
 				sessionId: "session-1",
 				onPayload,
@@ -368,6 +379,9 @@ describe("streamSimpleCursor", () => {
 		) as any;
 		await flushMicrotasks();
 
+		expect(providerMocks.buildCursorRequestPayload).toHaveBeenCalledWith(
+			expect.objectContaining({ tools: [expect.objectContaining({ name: "echo" })] }),
+		);
 		const connection = providerMocks.connections[0];
 		expect(connection.options).toMatchObject({
 			accessToken: "cursor-token",
@@ -562,7 +576,7 @@ describe("streamSimpleCursor", () => {
 				}),
 				expect.objectContaining({
 					type: "toolcall_end",
-					toolCall: expect.objectContaining({ id: "tool-1", name: "echo" }),
+					toolCall: expect.objectContaining({ id: "tool-1", name: "echo", arguments: { text: "ping" } }),
 				}),
 				expect.objectContaining({
 					type: "done",
@@ -572,6 +586,41 @@ describe("streamSimpleCursor", () => {
 			]),
 		);
 		expect(stream.end).toHaveBeenCalledTimes(1);
+	});
+
+	it("reports non-object MCP arguments as a validation error on the tool call", async () => {
+		providerMocks.decodeMcpArgsMap.mockReturnValueOnce({ toJSON: () => ["invalid argument"] });
+		const model = createModel();
+		streamSimpleCursor(model as never, normalizeContext({ messages: [] }));
+		await flushMicrotasks();
+
+		providerMocks.connections[0]?.handlers.onData?.({
+			kind: "message",
+			value: {
+				message: {
+					case: "execServerMessage",
+					value: {
+						execId: "mcp-1",
+						id: "mcp-msg-1",
+						message: {
+							case: "mcpArgs",
+							value: { toolCallId: "tool-1", toolName: "echo", args: {} },
+						},
+					},
+				},
+			},
+		});
+		await flushMicrotasks();
+
+		expect(providerMocks.streams[0]?.events).toContainEqual(
+			expect.objectContaining({
+				type: "toolcall_end",
+				toolCall: expect.objectContaining({
+					arguments: {},
+					argumentsError: expect.stringContaining("Tool arguments must be a JSON object"),
+				}),
+			}),
+		);
 	});
 
 	it("emits an aborted error when the caller signal aborts an in-flight run", async () => {

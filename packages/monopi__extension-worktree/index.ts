@@ -689,6 +689,7 @@ function registerWorktreeTool(pi: ExtensionAPI) {
 				const purpose = params.purpose?.trim();
 				if (!branch) {
 					return {
+						details: undefined,
 						content: [
 							{
 								text: "Error: branch is required for create action.",
@@ -700,6 +701,7 @@ function registerWorktreeTool(pi: ExtensionAPI) {
 				}
 				if (!purpose) {
 					return {
+						details: undefined,
 						content: [
 							{
 								text: "Error: purpose is required for create action.",
@@ -726,6 +728,7 @@ function registerWorktreeTool(pi: ExtensionAPI) {
 					});
 					toolRefreshStatus(ctx);
 					return {
+						details: undefined,
 						content: [
 							{
 								text: formatToolCreateResult(result),
@@ -735,6 +738,7 @@ function registerWorktreeTool(pi: ExtensionAPI) {
 					};
 				} catch (error) {
 					return {
+						details: undefined,
 						content: [
 							{
 								text: `Error creating worktree: ${error instanceof Error ? error.message : String(error)}`,
@@ -750,6 +754,7 @@ function registerWorktreeTool(pi: ExtensionAPI) {
 				const context = toolRefreshStatus(ctx);
 				if (!context) {
 					return {
+						details: undefined,
 						content: [
 							{
 								text: "Not inside a git repository.",
@@ -760,6 +765,7 @@ function registerWorktreeTool(pi: ExtensionAPI) {
 					};
 				}
 				return {
+					details: undefined,
 					content: [{ text: formatToolStatus(context), type: "text" as const }],
 				};
 			}
@@ -769,6 +775,7 @@ function registerWorktreeTool(pi: ExtensionAPI) {
 				const snapshot = getRepoWorktreeSnapshot(ctx.cwd);
 				if (!snapshot) {
 					return {
+						details: undefined,
 						content: [
 							{
 								text: "Not inside a git repository.",
@@ -779,6 +786,7 @@ function registerWorktreeTool(pi: ExtensionAPI) {
 					};
 				}
 				return {
+					details: undefined,
 					content: [{ text: formatToolList(snapshot), type: "text" as const }],
 				};
 			}
@@ -787,6 +795,7 @@ function registerWorktreeTool(pi: ExtensionAPI) {
 				const target = params.target?.trim();
 				if (!target) {
 					return {
+						details: undefined,
 						content: [
 							{
 								text: "Error: target is required for cleanup action. Use a branch name, path, or worktree id.",
@@ -801,6 +810,7 @@ function registerWorktreeTool(pi: ExtensionAPI) {
 				const snapshot = getRepoWorktreeSnapshot(ctx.cwd);
 				if (!snapshot) {
 					return {
+						details: undefined,
 						content: [
 							{
 								text: "Not inside a git repository.",
@@ -816,6 +826,7 @@ function registerWorktreeTool(pi: ExtensionAPI) {
 					const externalMatch = findWorktreeEntry(snapshot, target);
 					if (externalMatch && !externalMatch.isManaged) {
 						return {
+							details: undefined,
 							content: [
 								{
 									text: `Matched external worktree ${externalMatch.path}. pi only cleans pi-owned worktrees by default.`,
@@ -826,6 +837,7 @@ function registerWorktreeTool(pi: ExtensionAPI) {
 						};
 					}
 					return {
+						details: undefined,
 						content: [
 							{
 								text: `No pi-owned worktree matched: ${target}`,
@@ -840,6 +852,7 @@ function registerWorktreeTool(pi: ExtensionAPI) {
 				const skipped = managedTargets.filter((entry) => entry.worktreePath === snapshot.currentWorktreeRoot);
 				if (removable.length === 0) {
 					return {
+						details: undefined,
 						content: [
 							{
 								text: "Refusing to clean up the current worktree. Switch to another checkout first.",
@@ -867,10 +880,12 @@ function registerWorktreeTool(pi: ExtensionAPI) {
 						lines.push(`  purpose: ${result.metadata.purpose}`);
 					}
 					return {
+						details: undefined,
 						content: [{ text: lines.join("\n"), type: "text" as const }],
 					};
 				} catch (error) {
 					return {
+						details: undefined,
 						content: [
 							{
 								text: `Error cleaning up worktree: ${error instanceof Error ? error.message : String(error)}`,
@@ -883,6 +898,7 @@ function registerWorktreeTool(pi: ExtensionAPI) {
 			}
 
 			return {
+				details: undefined,
 				content: [
 					{
 						text: "Unknown action. Use: create, status, list, or cleanup.",

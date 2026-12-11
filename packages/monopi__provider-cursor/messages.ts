@@ -1,8 +1,9 @@
 import type { JsonValue } from "@bufbuild/protobuf";
-import type { Context, Message, ToolResultMessage } from "@earendil-works/pi-ai";
+import type { Context, Message, ToolResultMessage, TranscriptContext } from "@earendil-works/pi-ai";
 
 import { create, fromBinary, fromJson, toBinary, toJson } from "@bufbuild/protobuf";
 import { ValueSchema } from "@bufbuild/protobuf/wkt";
+import { getCurrentSystemPrompt } from "@earendil-works/pi-ai";
 import { createHash, randomUUID } from "node:crypto";
 
 import type { GetBlobArgs } from "./proto/agent_pb.js";
@@ -63,7 +64,7 @@ export interface CursorRequestPayload {
 	mcpTools: McpToolDefinition[];
 }
 
-export function parseCursorConversation(context: Context): ParsedCursorConversation {
+export function parseCursorConversation(context: TranscriptContext): ParsedCursorConversation {
 	const { messages } = context;
 	const trailingToolResults: ToolResultInfo[] = [];
 	let cutoff = messages.length;
@@ -116,7 +117,7 @@ export function parseCursorConversation(context: Context): ParsedCursorConversat
 		}
 	}
 
-	const systemPrompt = context.systemPrompt?.trim() || "You are a helpful assistant.";
+	const systemPrompt = getCurrentSystemPrompt(messages).trim() || "You are a helpful assistant.";
 	const seed = `${systemPrompt}\n${turns
 		.map((turn) => `${turn.userText}\n${turn.assistantText}`)
 		.join("\n")}\n${userText}`;

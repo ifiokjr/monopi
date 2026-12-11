@@ -3,8 +3,8 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-export const MIN_VERSION = "0.56.1";
-export const CURRENT_VERSION = "0.64.0";
+export const MIN_VERSION = "1.8.0";
+export const CURRENT_VERSION = "1.8.0";
 export const PI_PACKAGES = [
 	"@earendil-works/pi-agent-core",
 	"@earendil-works/pi-ai",

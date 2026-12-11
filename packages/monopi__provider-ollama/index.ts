@@ -3,9 +3,9 @@ import type { ExtensionAPI, ExtensionCommandContext } from "@earendil-works/pi-c
 import {
 	type Api,
 	type AssistantMessageEventStream,
-	type Context,
 	type Model,
 	type SimpleStreamOptions,
+	type TranscriptContext,
 	getSupportedThinkingLevels,
 } from "@earendil-works/pi-ai";
 import { streamSimpleOpenAICompletions } from "@earendil-works/pi-ai/compat";
@@ -586,7 +586,7 @@ async function pullLocalModel(pi: ExtensionAPI, ctx: CommandContextLike, modelId
 
 function streamSimpleOllama(
 	model: Model<Api>,
-	context: Context,
+	context: TranscriptContext,
 	options?: SimpleStreamOptions,
 ): AssistantMessageEventStream {
 	if (model.provider === OLLAMA_LOCAL_PROVIDER) {
@@ -602,7 +602,7 @@ function streamSimpleOllama(
 
 function streamSimpleOllamaCloud(
 	model: Model<Api>,
-	context: Context,
+	context: TranscriptContext,
 	options?: SimpleStreamOptions,
 ): AssistantMessageEventStream {
 	return streamSimpleOpenAICompletions(model as Model<"openai-completions">, context, options);
@@ -610,7 +610,7 @@ function streamSimpleOllamaCloud(
 
 function streamSimpleOllamaLocal(
 	model: Model<Api>,
-	context: Context,
+	context: TranscriptContext,
 	options?: SimpleStreamOptions,
 ): AssistantMessageEventStream {
 	if (!isLocalModelInstalled(model.id)) {

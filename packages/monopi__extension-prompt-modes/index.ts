@@ -9,7 +9,7 @@
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 import type { Dirent } from "node:fs";
 
-import { CustomEditor, ModelSelectorComponent, SettingsManager } from "@earendil-works/pi-coding-agent";
+import { CustomEditor } from "@earendil-works/pi-coding-agent";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -898,25 +898,26 @@ async function pickModelForModeUI(
 	ctx: ExtensionContext,
 	spec: ModeSpec,
 ): Promise<{ provider: string; modelId: string } | undefined> {
-	if (!ctx.hasUI) return undefined;
+	const models = new Map(ctx.modelRegistry.getAvailable().map((model) => [`${model.provider}/${model.id}`, model]));
+	if (models.size === 0) {
+		ctx.ui.notify("No models are available.", "warning");
+		return;
+	}
 
-	const settingsManager = SettingsManager.inMemory();
-	const currentModel = spec.provider && spec.modelId ? ctx.modelRegistry.find(spec.provider, spec.modelId) : ctx.model;
+	const currentProvider = spec.provider ?? ctx.model?.provider;
+	const currentId = spec.modelId ?? ctx.model?.id;
+	const current = `${currentProvider}/${currentId}`;
+	const choices = [...models.keys()].sort();
+	if (models.has(current)) {
+		choices.splice(choices.indexOf(current), 1);
+		choices.unshift(current);
+	}
 
-	const scopedModels: Array<{ model: unknown; thinkingLevel: string }> = [];
-
-	return ctx.ui.custom<{ provider: string; modelId: string } | undefined>((tui, _theme, _keybindings, done) => {
-		const selector = new ModelSelectorComponent(
-			tui,
-			currentModel,
-			settingsManager,
-			ctx.modelRegistry as never,
-			scopedModels as never,
-			(model) => done({ provider: model.provider, modelId: model.id }),
-			() => done(undefined),
-		);
-		return selector;
-	});
+	const choice = await ctx.ui.select("Model", choices);
+	const model = choice ? models.get(choice) : undefined;
+	if (model) {
+		return { provider: model.provider, modelId: model.id };
+	}
 }
 
 async function pickThinkingLevelForModeUI(

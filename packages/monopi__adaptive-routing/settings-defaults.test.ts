@@ -248,6 +248,7 @@ describe("adaptive routing keeps the user's startup defaults", () => {
 			"before_agent_start",
 			{
 				type: "before_agent_start",
+				messageType: "user",
 				prompt: "Design a better settings page UI.",
 				systemPrompt: "system",
 			},

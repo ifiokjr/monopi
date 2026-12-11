@@ -78,6 +78,48 @@ describe("prompt-modes model_select handling", () => {
 		return /^Mode \(current: (.+)\)$/.exec(title)?.[1] ?? title;
 	}
 
+	it("uses the available Pi models when changing a mode's model", async () => {
+		const harness = createHarness();
+		const current = sampleModel("zai", "glm-5.3-flash");
+		const replacement = sampleModel("anthropic", "claude-opus-4.6");
+		harness.ctx.modelRegistry = {
+			getAvailable: () => [replacement, current],
+			find: (provider: string, modelId: string) =>
+				[replacement, current].find((model) => model.provider === provider && model.id === modelId),
+		} as never;
+		await startSession(harness, current);
+		const select = vi
+			.fn()
+			.mockResolvedValueOnce("Configure modes…")
+			.mockResolvedValueOnce("default")
+			.mockResolvedValueOnce("Change model")
+			.mockResolvedValueOnce("anthropic/claude-opus-4.6")
+			.mockResolvedValue(undefined);
+		harness.ctx.ui.select = select;
+
+		await harness.commands.get("mode").handler("", harness.ctx);
+
+		expect(select).toHaveBeenCalledWith("Model", ["zai/glm-5.3-flash", "anthropic/claude-opus-4.6"]);
+		expect(harness.ctx.model).toBe(replacement);
+	});
+
+	it("keeps the current model when Pi has no selectable models", async () => {
+		const harness = createHarness();
+		const current = sampleModel("zai", "glm-5.3-flash");
+		await startSession(harness, current);
+		harness.ctx.ui.select = vi
+			.fn()
+			.mockResolvedValueOnce("Configure modes…")
+			.mockResolvedValueOnce("default")
+			.mockResolvedValueOnce("Change model")
+			.mockResolvedValue(undefined);
+
+		await harness.commands.get("mode").handler("", harness.ctx);
+
+		expect(harness.notifications).toContainEqual({ msg: "No models are available.", type: "warning" });
+		expect(harness.ctx.model).toBe(current);
+	});
+
 	it("falls back to the custom overlay on a manual model change", async () => {
 		const harness = createHarness();
 		await startSession(harness, sampleModel("zai", "glm-5.3-flash"));

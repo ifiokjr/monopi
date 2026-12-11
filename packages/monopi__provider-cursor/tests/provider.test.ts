@@ -2,6 +2,7 @@ import type { Context, ToolCall, ToolResultMessage } from "@earendil-works/pi-ai
 
 import { create, fromBinary, toBinary } from "@bufbuild/protobuf";
 import { ValueSchema } from "@bufbuild/protobuf/wkt";
+import { normalizeContext } from "@earendil-works/pi-ai";
 import { describe, expect, it } from "vitest";
 
 import { buildCursorRequestPayload, decodeMcpArgsMap, parseCursorConversation } from "../messages.js";
@@ -83,7 +84,7 @@ describe("cursor provider request shaping", () => {
 			],
 		};
 
-		const parsed = parseCursorConversation(context);
+		const parsed = parseCursorConversation(normalizeContext(context));
 		expect(parsed.systemPrompt).toBe("You are helpful.");
 		expect(parsed.turns).toHaveLength(2);
 		expect(parsed.turns[0]).toEqual({
@@ -102,26 +103,29 @@ describe("cursor provider request shaping", () => {
 	});
 
 	it("builds a run request payload with MCP tool definitions", () => {
-		const parsed = parseCursorConversation({
-			systemPrompt: "You are helpful.",
-			messages: [
-				{
-					role: "user",
-					content: "Plan this task",
-					timestamp: Date.now(),
-				},
-			],
-			tools: [
-				{
-					name: "echo",
-					description: "Echo text",
-					parameters: {
-						type: "object",
-						properties: { text: { type: "string" } },
-					} as never,
-				},
-			],
-		});
+		const parsed = parseCursorConversation(
+			normalizeContext({
+				messages: [
+					{ role: "system", content: "You are helpful.", timestamp: 0 },
+					{
+						role: "user",
+						content: "Plan this task",
+						timestamp: Date.now(),
+					},
+					{ role: "system", content: "Use concise answers.", timestamp: 1 },
+				],
+				tools: [
+					{
+						name: "echo",
+						description: "Echo text",
+						parameters: {
+							type: "object",
+							properties: { text: { type: "string" } },
+						} as never,
+					},
+				],
+			}),
+		);
 		const payload = buildCursorRequestPayload({
 			modelId: "composer-2",
 			conversationId: "conv-123",
@@ -145,6 +149,7 @@ describe("cursor provider request shaping", () => {
 		}
 		expect(clientMessage.message.value.conversationId).toBe("conv-123");
 		expect(clientMessage.message.value.modelDetails?.modelId).toBe("composer-2");
+		expect(parsed.systemPrompt).toBe("You are helpful.\n\nUse concise answers.");
 		expect(payload.mcpTools).toHaveLength(1);
 		expect(payload.blobStore.size).toBeGreaterThan(0);
 	});
