@@ -1,3 +1,6 @@
+> [!NOTE]
+> I no longer use monopi, so I’m unlikely to address new issues.
+
 <div align="center">
 
 <img src="./logo.png" width="180" alt="monopi logo"/>
