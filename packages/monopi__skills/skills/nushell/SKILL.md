@@ -1,6 +1,6 @@
 ---
 name: nushell
-description: Nushell syntax reference for shell commands: variables, pipelines, tables, custom commands, control flow, Bash-to-Nu equivalents, and common gotchas
+description: "Nushell syntax reference for shell commands: variables, pipelines, tables, custom commands, control flow, Bash-to-Nu equivalents, and common gotchas"
 ---
 
 # Nushell Skill

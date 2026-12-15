@@ -111,7 +111,9 @@ function copyDir(src: string, dest: string) {
 			syncSymlink(srcPath, destPath);
 			continue;
 		}
-		copyFileSync(srcPath, destPath);
+		if (entry.isFile()) {
+			copyFileSync(srcPath, destPath);
+		}
 	}
 }
 
