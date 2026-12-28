@@ -42,6 +42,8 @@ overrides:
   "source-map-js@<1.2.2": ">=1.2.2"
   "proxy-addr@<2.0.8": ">=2.0.8"
   "tinypool@<2.1.2": ">=2.1.2"
+  "es-toolkit@>=1.26.0 <1.53.1": "1.53.1"
+  "parse5@>=7.0.0 <8.1.1": "8.1.1"
 
 # Keep pnpm-lock.yaml a single YAML document so GitHub's dependency graph can
 # read it for Dependabot alerts. CI still installs the exact version from
