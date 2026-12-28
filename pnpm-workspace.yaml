@@ -3,6 +3,7 @@ packages:
   - "packages/*"
 allowBuilds:
   "@google/genai": false
+  "@monochange/cli": true
   better-sqlite3: true
   esbuild: true
   koffi: true
@@ -56,12 +57,12 @@ minimumReleaseAgeExclude:
   - "@m-d-t/cli-win32-arm64-msvc@0.9.10"
   - "@m-d-t/cli-win32-x64-msvc@0.9.10"
   - "@m-d-t/cli@0.9.10"
-  - "@monochange/cli-darwin-arm64@0.26.0"
-  - "@monochange/cli-darwin-x64@0.26.0"
-  - "@monochange/cli-linux-arm64-gnu@0.26.0"
-  - "@monochange/cli-linux-arm64-musl@0.26.0"
-  - "@monochange/cli-linux-x64-gnu@0.26.0"
-  - "@monochange/cli-linux-x64-musl@0.26.0"
-  - "@monochange/cli-win32-arm64-msvc@0.26.0"
-  - "@monochange/cli-win32-x64-msvc@0.26.0"
-  - "@monochange/cli@0.26.0"
+  - "@monochange/cli-darwin-arm64@0.27.1"
+  - "@monochange/cli-darwin-x64@0.27.1"
+  - "@monochange/cli-linux-arm64-gnu@0.27.1"
+  - "@monochange/cli-linux-arm64-musl@0.27.1"
+  - "@monochange/cli-linux-x64-gnu@0.27.1"
+  - "@monochange/cli-linux-x64-musl@0.27.1"
+  - "@monochange/cli-win32-arm64-msvc@0.27.1"
+  - "@monochange/cli-win32-x64-msvc@0.27.1"
+  - "@monochange/cli@0.27.1"
